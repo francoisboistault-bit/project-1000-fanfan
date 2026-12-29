@@ -1,0 +1,22 @@
+PROJECT 1000 FANFAN — pack corrigé Supabase
+
+IMPORTANT — VERSION CORRIGÉE
+La bibliothèque officielle Supabase JS est maintenant chargée avant le code de l'application.
+Une connexion Internet est nécessaire au chargement initial de cette bibliothèque.
+
+CONFIGURATION SUPABASE
+1. Dans Supabase > SQL Editor, exécuter supabase_setup.sql.
+2. Dans Authentication > Providers, activer Email.
+3. Dans Authentication > URL Configuration, ajouter l'adresse HTTPS du site aux Redirect URLs.
+4. Utiliser l'URL de projet https://nxcxfzjkjnfbyhicucxw.supabase.co (sans /rest/v1).
+5. La clé à intégrer dans le HTML est la clé Publishable, jamais la clé secret/service_role.
+
+HÉBERGEMENT
+L'application doit être servie depuis une adresse HTTPS. L'ouverture de index.html depuis Fichiers
+(iOS file://) ne permet pas une installation PWA fiable ni le service worker. Déployer tous les
+fichiers du dossier sur un hébergement HTTPS, puis ouvrir l'adresse dans Safari.
+
+DONNÉES
+Les activités et trophées sont sauvegardés par compte dans fanfan_saves.
+Les règles RLS limitent l'accès au compte connecté.
+Faire un export JSON depuis l'application avant tout changement important.
