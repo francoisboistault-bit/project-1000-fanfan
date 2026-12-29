@@ -1,22 +1,33 @@
-PROJECT 1000 FANFAN — pack corrigé Supabase
+PROJECT 1000 FANFAN — V3.1 (nouvelle icône)
 
-IMPORTANT — VERSION CORRIGÉE
-La bibliothèque officielle Supabase JS est maintenant chargée avant le code de l'application.
-Une connexion Internet est nécessaire au chargement initial de cette bibliothèque.
+Cette version reprend intégralement la V3 et utilise ton image pour la favicon,
+l'icône iPhone et les icônes PWA. Aucune modification du moteur sportif ni de
+la synchronisation Supabase. L'image a seulement été redimensionnée en PNG.
 
-CONFIGURATION SUPABASE
-1. Dans Supabase > SQL Editor, exécuter supabase_setup.sql.
-2. Dans Authentication > Providers, activer Email.
-3. Dans Authentication > URL Configuration, ajouter l'adresse HTTPS du site aux Redirect URLs.
-4. Utiliser l'URL de projet https://nxcxfzjkjnfbyhicucxw.supabase.co (sans /rest/v1).
-5. La clé à intégrer dans le HTML est la clé Publishable, jamais la clé secret/service_role.
+INSTALLATION
+1. Avant la mise à jour, vérifie que les modifications sont synchronisées
+   sur les deux appareils et exporte une sauvegarde JSON de chacun.
+2. Ferme l'application sur les deux appareils.
+3. Décompresse ce ZIP et dépose les 7 fichiers ci-dessous à la racine du dépôt
+   GitHub project-1000-fanfan, branche main :
+      index.html
+      sw.js
+      manifest.webmanifest
+      favicon-v31.png
+      apple-touch-icon-v31.png
+      icon-192-v31.png
+      icon-512-v31.png
+   Les anciens fichiers icon-192.png et icon-512.png peuvent rester en place.
+4. Commit changes puis attends que GitHub Pages publie la mise à jour.
+5. Ouvre l'adresse du site sur le PC et fais Ctrl+F5.
+   Sur iPhone, ferme et rouvre l'application avec Internet. Vérifie V3.1.
+6. Si l'ancienne icône reste affichée sur l'écran d'accueil, ouvre le site
+   dans Safari puis Partager > Sur l'écran d'accueil pour créer un nouveau
+   raccourci. Connecte-toi au même compte et vérifie tes activités avant
+   de supprimer l'ancien raccourci. Ne supprime pas les données Safari.
+   L'iPhone peut masquer les angles de l'image ; le texte sera petit en favicon.
 
-HÉBERGEMENT
-L'application doit être servie depuis une adresse HTTPS. L'ouverture de index.html depuis Fichiers
-(iOS file://) ne permet pas une installation PWA fiable ni le service worker. Déployer tous les
-fichiers du dossier sur un hébergement HTTPS, puis ouvrir l'adresse dans Safari.
+Conserve le même compte Supabase. Aucun SQL à exécuter. Ne supprime aucune
+donnée dans Supabase et ne réinitialise pas le stockage du navigateur.
 
-DONNÉES
-Les activités et trophées sont sauvegardés par compte dans fanfan_saves.
-Les règles RLS limitent l'accès au compte connecté.
-Faire un export JSON depuis l'application avant tout changement important.
+Adresse : https://francoisboistault-bit.github.io/project-1000-fanfan/
