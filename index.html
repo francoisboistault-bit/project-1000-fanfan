@@ -104,6 +104,34 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .profile-head{display:flex;align-items:center;gap:12px}.profile-head>div:last-child{min-width:0}.profile-avatar{width:76px;height:76px;flex:0 0 76px;border:1px solid #477d70;border-radius:20px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#315d59,#152b3b 70%)}.profile-avatar svg{width:66px;height:66px}@media(max-width:640px){.profile-avatar{width:63px;height:63px;flex-basis:63px}.profile-avatar svg{width:56px;height:56px}}
+.figure-thumb{display:block;width:100%;height:100%;border:0;border-radius:inherit;padding:0;cursor:zoom-in;background:#102537;color:inherit;position:relative;overflow:hidden;touch-action:manipulation}
+.figure-thumb:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.figure-art{background-image:url('./avatars-3d-v331.png');background-repeat:no-repeat;display:none;width:100%}
+.figures-ready .figure-art{display:block}
+.figures-ready .figure-fallback{display:none}
+.figure-fallback{display:grid;place-items:center;width:100%;height:100%}
+.figure-thumb>span{position:absolute;inset:0}
+.figure-thumb .figure-art{height:100%}
+.profile-avatar,.avatar,.level-art{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);border-color:#678c79}
+.avatar:after{pointer-events:none}
+.level-card.current .level-art,.profile-avatar{border-color:var(--gold);box-shadow:0 0 16px #f3c96922}
+.level-art{width:98px;height:98px;flex-basis:98px}
+#figure-dialog{color:var(--text);background:linear-gradient(145deg,#17312f,#101b2c 46%);border:1px solid #477d70;border-radius:22px;padding:0;width:min(394px,94vw);max-height:88vh;max-height:88dvh;overflow:auto;box-shadow:0 28px 75px #0009}
+#figure-dialog:not([open]){display:none}
+#figure-dialog::backdrop{background:#030913d9}
+.figure-panel{padding:14px 18px 18px;text-align:center}
+.figure-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.figure-tools button{min-width:44px;min-height:44px;padding:6px 10px}
+#figure-large{width:min(100%,334px);margin:auto;touch-action:pan-y pinch-zoom}
+#figure-large .figure-art{border-radius:8%}
+#figure-large .figure-fallback svg{width:68%;height:auto}
+#figure-name{font-size:1.2rem;margin:14px 0 5px}
+#figure-desc{font-size:.9rem;margin:5px 0 12px;color:#c5d8ed}
+#figure-status{color:var(--green);font-size:.86rem}
+@keyframes rise-rank{0%{transform:scale(.88)}40%{transform:scale(1.09);box-shadow:0 0 30px #f3c969cc}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){.profile-avatar.promoted{animation:rise-rank 1.15s ease-out}}
+@media(max-width:620px){.level-art{width:clamp(72px,22vw,98px);height:clamp(72px,22vw,98px);flex-basis:clamp(72px,22vw,98px)}.level-card{gap:10px;padding:11px}.level-meta{overflow-wrap:anywhere}.profile-avatar{width:72px;height:72px;flex-basis:72px}.figure-panel{padding:12px}}
+
 </style>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -135,7 +163,7 @@
 <header class="hero"><div><div class="eyebrow">SAISON 01 · 01 JANVIER — 31 DÉCEMBRE 2027</div><h1>PROJECT <span style="color:var(--green)">1000</span> FANFAN</h1><p>THE ATHLETE RPG · Chaque séance fait progresser ton personnage.</p></div><div class="season">⚔️ QUÊTE PRINCIPALE : 1 000 KM</div></header>
 
 <div class="cloud-bar" id="cloud-bar">
-  <div><strong id="cloud-user-label">☁️ Sauvegarde en ligne</strong><br><small style="font-size:.72rem;color:var(--muted)">V3.3 · </small><small id="cloud-sync-status" aria-live="polite">Connexion requise</small></div>
+  <div><strong id="cloud-user-label">☁️ Sauvegarde en ligne</strong><br><small style="font-size:.72rem;color:var(--muted)">V3.3.1 · </small><small id="cloud-sync-status" aria-live="polite">Connexion requise</small></div>
   <div class="actions" style="margin:0"><button class="btn" id="cloud-refresh" type="button">↻ Synchroniser</button><button class="btn" id="cloud-logout" type="button">Se déconnecter</button></div>
 </div>
 <div class="card" id="cloud-conflict" hidden style="margin:0 0 14px;border-color:var(--gold)">
@@ -224,11 +252,13 @@
 <div class="card section"><div class="collection-heading"><h2>🔮 Trophées secrets</h2><span class="tag" id="secret-counter">0 / 6</span></div><p class="hint">Les conditions exactes se dévoilent lorsque tu décroches un trophée. Aucun XP supplémentaire.</p><div class="grid trophies" id="secret-badges"></div></div>
 </section>
 
-<section id="levels" class="tab hidden rpg-layout"><div class="card"><h2>💩 Les rangs de la grosse performance</h2><p class="muted">Chaque niveau possède son propre avatar. Gagne des XP avec tes activités pour faire évoluer ta créature sportive.</p><div class="level-grid" id="level-list"></div></div><div class="grid two section"><article class="card"><h2>🎒 Inventaire</h2><p class="hint">Objets débloqués par tes performances, sans bonus XP ni achats. Les récompenses suivent ton journal.</p><div class="gear-grid" id="gear-list"></div></article><article class="card"><h2>✦ Attributs du personnage</h2><p class="hint">Progression de saison sur 100, pas une mesure de condition physique.</p><div id="attribute-radar"></div><div id="attribute-list" class="progress-list"></div></article></div></section>
+<section id="levels" class="tab hidden rpg-layout"><div class="card"><h2>💩 Les rangs de la grosse performance</h2><p class="muted">Touche une figurine pour agrandir sa carte et parcourir les 15 niveaux.</p><div class="level-grid" id="level-list"></div></div><div class="grid two section"><article class="card"><h2>🎒 Inventaire</h2><p class="hint">Objets débloqués par tes performances, sans bonus XP ni achats. Les récompenses suivent ton journal.</p><div class="gear-grid" id="gear-list"></div></article><article class="card"><h2>✦ Attributs du personnage</h2><p class="hint">Progression de saison sur 100, pas une mesure de condition physique.</p><div id="attribute-radar"></div><div id="attribute-list" class="progress-list"></div></article></div></section>
 
 <section id="backup" class="tab hidden"><div class="grid two"><article class="card"><h2>✨ Détail des points accumulés</h2><div class="points-total" id="points-total">0 XP</div><div id="points-breakdown"></div><p class="hint" id="points-weeks"></p><p class="hint">Total arrondi à l’entier inférieur. Les bonus sont recalculés d’après le journal, sans double comptage.</p></article><article class="card"><h2>⚙️ Règles de calcul XP</h2><div class="tablewrap"><table><tbody><tr><td>Course à pied</td><td>10 XP / km</td></tr><tr><td>Trail</td><td>12 XP / km + 1 XP / 10 m D+</td></tr><tr><td>Sortie longue ≥ 15 km</td><td>+50 XP</td></tr><tr><td>Vélo</td><td>2 XP / km + 1 XP / 20 m D+</td></tr><tr><td>Natation</td><td>60 XP / km</td></tr><tr><td>Crossfit</td><td>100 XP / séance</td></tr><tr><td>Marche / randonnée</td><td>5 XP / km + 1 XP / 10 m D+</td></tr><tr><td>Sport de raquette</td><td>100 XP / séance</td></tr><tr><td>Golf</td><td>100 XP / séance</td></tr><tr><td>Renforcement musculaire</td><td>100 XP / séance</td></tr><tr><td>Boss mensuel</td><td>+300 XP / boss</td></tr><tr><td>Semaine régulière*</td><td>+100 XP</td></tr><tr><td>Objectifs hebdo course</td><td>+50 XP distance et +20 XP jours</td></tr><tr><td>Objectifs hebdo renforcement</td><td>+15 XP par objectif (4)</td></tr><tr><td>Pack hebdomadaire complet</td><td>+50 XP supplémentaires</td></tr></tbody></table></div><p class="hint">*Semaine régulière : au moins 3 journées actives distinctes, dont au moins une course/trail active, sur une semaine calendaire. Comptabilisée une seule fois par semaine.</p><p class="hint">Les six objectifs adaptatifs rapportent jusqu’à 180 XP par semaine, bonus complet inclus. Les 100 XP de régularité restent cumulables. Les badges et défis de collection n’ajoutent pas de XP ; ils récompensent des activités dont les XP sont déjà comptabilisés.</p></article></div><div class="section"><article class="card"><h2>💾 Sauvegarde des données</h2><p class="muted">Les activités sont enregistrées sur cet appareil, puis synchronisées automatiquement avec ton compte Supabase.</p><div class="actions"><button class="btn primary" id="export-json">Exporter une sauvegarde JSON</button><button class="btn" id="export-csv">Exporter le journal CSV</button><button class="btn" id="cloud-legacy" hidden>Exporter l’ancienne copie locale</button><button class="btn" id="cloud-recovery-export">Exporter les conflits et modifications en attente</button></div><div class="field" style="margin-top:16px"><label for="import-file">Restaurer une sauvegarde JSON</label><input id="import-file" type="file" accept=".json,application/json"></div><div class="field" style="margin-top:16px"><label for="merge-file">Fusionner une ancienne sauvegarde JSON (ajouter uniquement les activités absentes)</label><input id="merge-file" type="file" accept=".json,application/json"></div><p class="hint">En cas de différence pour un même identifiant, la version actuelle est conservée. Vérifie les doublons éventuels avant de fusionner.</p><p class="hint">Conseil : exporte régulièrement le fichier JSON, notamment avant de changer de téléphone ou de navigateur. L'import valide les dates (2027) et borne les valeurs numériques aberrantes.</p></article></div><div class="card section"><h2>⚠️ Réinitialisation</h2><p class="muted">Cette action supprime les activités affichées, sur cet appareil et dans le cloud après synchronisation.</p><button class="btn danger" id="reset-all">Supprimer toutes les données</button></div></section>
 <div class="footer">PROJECT 1000 FANFAN · ATHLETE RPG 2027 · Les données sont synchronisées avec ton compte Supabase. Pense à exporter tes sauvegardes.</div>
-</main><div class="toast" id="toast" role="status"></div>
+<dialog id="figure-dialog" aria-labelledby="figure-name" aria-describedby="figure-desc"><div class="figure-panel">
+<div class="figure-tools"><button type="button" class="btn" id="figure-back" aria-label="Niveau précédent">←</button><strong id="figure-label"></strong><button type="button" class="btn" id="figure-next" aria-label="Niveau suivant">→</button><button type="button" class="btn" id="figure-close" aria-label="Fermer">✕</button></div>
+<div id="figure-large"></div><div aria-live="polite"><h2 id="figure-name"></h2><p id="figure-desc"></p><strong id="figure-status"></strong></div></div></dialog></main><div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (()=>{
@@ -990,21 +1020,87 @@ function progress(label,val,target,unit){
   const p=Math.min(100,val/target*100);
   return`<div><div class="progress-head"><span>${label}</span><strong>${fmt(val,unit==='km'?1:0)} / ${target.toLocaleString('fr-FR')} ${unit}</strong></div><div class="bar"><span style="width:${p}%"></span></div></div>`;
 }
+// Coordinates in the original 1024 x 1536 art sheet. The cards and portraits
+// are two views of the same file, shared across every screen and cached offline.
+const PORTRAITS=[
+ [59,8,228],[406,6,229],[744,7,228],
+ [103,315,226],[410,314,228],[781,314,226],
+ [58,621,226],[401,622,226],[749,622,226],
+ [67,928,216],[413,928,221],[751,928,216],
+ [67,1225,225],[410,1225,229],[749,1225,225]
+];
+const CARD_COLS=[[3,334],[346,332],[687,335]];
+const CARD_ROWS=[[2,300],[309,301],[618,298],[924,290],[1220,310]];
+function avatarWindow(i,full=false){
+ const [x,y,w]=PORTRAITS[i], [left,width]=CARD_COLS[i%3], [top,height]=CARD_ROWS[Math.floor(i/3)];
+ const [a,b,c,d]=full?[left,top,width,height]:[x,y,w,w];
+ return 'aspect-ratio:'+c+'/'+d+';background-size:'+(102400/c)+'% '+(153600/d)+'%;background-position:'+(100*a/(1024-c))+'% '+(100*b/(1536-d))+'%';
+}
+function avatarTile(i){
+ return '<button type="button" class="figure-thumb" data-figure="'+i+'" aria-label="Agrandir le niveau '+(i+1)+' · '+esc(LEVELS[i].name)+'" aria-haspopup="dialog"><span class="figure-art" aria-hidden="true" style="'+avatarWindow(i)+'"></span><span class="figure-fallback" aria-hidden="true">'+avatarSvg(i)+'</span></button>';
+}
+let selectedFigure=0;
+function drawFigure(){
+ const i=selectedFigure,t=LEVELS[i],xp=calc().xp;
+ $('figure-label').textContent='Niveau '+(i+1)+' / '+LEVELS.length;
+ $('figure-name').textContent=t.name;
+ $('figure-large').innerHTML='<div class="figure-art" aria-hidden="true" style="'+avatarWindow(i,true)+'"></div><div class="figure-fallback" aria-hidden="true">'+avatarSvg(i)+'</div>';
+ $('figure-desc').textContent=t.desc;
+ $('figure-status').textContent=(level(xp).index===i?'Niveau actuel':xp>=t.xp?'Débloqué':fmt(t.xp-xp,0)+' XP restants')+' · '+fmt(t.xp,0)+' XP requis';
+ $('figure-back').disabled=i===0;
+ $('figure-next').disabled=i===LEVELS.length-1;
+}
+function stepFigure(delta){
+ selectedFigure=clamp(selectedFigure+delta,0,LEVELS.length-1);drawFigure();
+}
+function bindFigures(){
+ const modal=$('figure-dialog');
+ document.addEventListener('click',event=>{
+  const btn=event.target.closest?.('[data-figure]');
+  if(!btn)return;
+  selectedFigure=Number(btn.dataset.figure);
+  drawFigure();
+  if(modal.showModal)modal.showModal();else modal.setAttribute('open','');
+ });
+ $('figure-close').addEventListener('click',()=>modal.close?modal.close():modal.removeAttribute('open'));
+ $('figure-back').addEventListener('click',()=>stepFigure(-1));
+ $('figure-next').addEventListener('click',()=>stepFigure(1));
+ modal.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepFigure(e.key==='ArrowLeft'?-1:1)}
+ });
+ modal.addEventListener('click',e=>{if(e.target===modal)$('figure-close').click()});
+ let origin=null;
+ $('figure-large').addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true});
+ $('figure-large').addEventListener('touchend',e=>{
+  const end=e.changedTouches[0];if(!origin||!end)return;
+  const dx=end.clientX-origin.clientX,dy=end.clientY-origin.clientY;origin=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))stepFigure(dx>0?-1:1);
+ },{passive:true});
+ if(typeof Image!=='undefined'){
+  const img=new Image();
+  img.onload=()=>document.documentElement.classList.add('figures-ready');
+  img.src='./avatars-3d-v331.png';
+ }
+}
+
 function renderLevels(xp){
   const current=level(xp).index;
   $('level-list').innerHTML=LEVELS.map((t,i)=>{
     const done=xp>=t.xp,active=i===current;
-    return `<article class="level-card ${active?'current':''}"><div class="level-art">${avatarSvg(i)}</div><div class="level-meta"><b>Niveau ${i+1} · ${t.name}</b><small>${t.xp.toLocaleString('fr-FR')} XP requis</small><small>${t.desc}</small><span class="tag ${done?'done':'lock'}">${active?'Niveau actuel':done?'Débloqué':`Verrouillé · ${(t.xp-xp).toLocaleString('fr-FR')} XP restants`}</span></div></article>`;
+    return `<article class="level-card ${active?'current':''}"><div class="level-art">${avatarTile(i)}</div><div class="level-meta"><b>Niveau ${i+1} · ${t.name}</b><small>${t.xp.toLocaleString('fr-FR')} XP requis</small><small>${t.desc}</small><span class="tag ${done?'done':'lock'}">${active?'Niveau actuel':done?'Débloqué':`Verrouillé · ${(t.xp-xp).toLocaleString('fr-FR')} XP restants`}</span></div></article>`;
   }).join('');
 }
 function renderAvatar(c){
   const l=level(c.xp),t=LEVELS[l.index];
-  $('avatar-icon').innerHTML=avatarSvg(l.index);
-  $('profile-avatar').innerHTML=avatarSvg(l.index);
+  $('avatar-icon').innerHTML=avatarTile(l.index);
+  $('profile-avatar').innerHTML=avatarTile(l.index);
   $('avatar-title').textContent=t.name;
   $('avatar-desc').textContent=t.desc;
   $('avatar-stat').textContent=`Niveau ${l.index+1} · ${l.name}`;
   renderLevels(c.xp);
+  if($('figure-dialog').open){
+    if(!cloudUser)$('figure-close').click();else drawFigure();
+  }
 }
 function renderRanking(){
   // Aligné exactement sur xpEntry() pour éviter toute divergence
@@ -1291,9 +1387,16 @@ $('activity-form').addEventListener('submit',e=>{
   if(!editingOriginal&&item.sport==='strength'&&!item.squat&&!item.push&&!item.plank){toast('Indique au moins un exercice de renforcement.');return}
   if(item.sport!=='pause'&&!hasActivity(item)&&!item.notes){toast('Renseigne au moins une donnée d’activité.');return}
   if(editingOriginal&&sameEntry(item,editingOriginal)){resetForm();showTab('dashboard');window.scrollTo({top:0,behavior:'auto'});return;}
+  const oldRank=level(calc().xp).index;
   const i=entries.findIndex(x=>x.id===item.id);
   if(i>=0) entries[i]=item; else entries.push(item);
   if(!save(editingOriginal))return; resetForm(); showTab('dashboard');window.scrollTo({top:0,behavior:'auto'});
+  const newRank=level(calc().xp).index;
+  if(newRank>oldRank){
+    const hero=$('profile-avatar');
+    hero.classList.remove('promoted');void hero.offsetWidth;hero.classList.add('promoted');
+    toast('Niveau '+(newRank+1)+' débloqué · '+LEVELS[newRank].name,true);
+  }
   toast('Activité enregistrée sur cet appareil · synchronisation automatique.');
 });
 $('cancel-edit').addEventListener('click',resetForm);
@@ -1409,6 +1512,7 @@ setInterval(()=>{if(!document.hidden){const today=getSeasonReference();if(today!
 
 $('date').value=ISO_DAY(getSeasonReference());
 renderSportFields('run');
+bindFigures();
 render();
 bindCloud();
 showCloudGate(true);
