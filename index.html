@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon-v31.png">
 <title>PROJECT 1000 FANFAN — Athlete RPG 2027</title>
@@ -66,12 +66,50 @@
 .milestone-group summary::-webkit-details-marker{display:none}
 .milestone-group summary>span:first-child::before{content:'▸';display:inline-block;width:18px;color:var(--green)}
 .milestone-group[open] summary>span:first-child::before{content:'▾'}
+/* V3.3 mobile-first touch navigation; desktop layout retained */
+.nav-icon,.nav-mobile,.mobile-detail-toggle{display:none}
+.week-mode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.week-mode .tag{font-weight:750;color:#c5d8ed}
+.rpg-layout:not(.hidden){display:flex;flex-direction:column;gap:14px}
+.rpg-layout>.section{order:-1;margin-top:0}
+.gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gear-item{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0d1827;min-width:0}
+.gear-item.earned{border-color:#478d66;background:#15312a}
+.gear-item.locked .gear-icon{filter:grayscale(.8)}
+.gear-item div{min-width:0;overflow-wrap:anywhere}
+.gear-icon{font-size:1.75rem;line-height:1.2}
+.gear-item small,.gear-item b{display:block}
+.gear-item small{color:var(--muted);font-size:.77rem;margin:4px 0}
+.radar{display:block;width:min(100%,250px);margin:0 auto 10px}
+.rarity-label{font-size:.72rem;font-weight:750;color:var(--rarity,#b6c4d6)}
+.rarity-common{--rarity:#b6c4d6}.rarity-rare{--rarity:#79b9ff}.rarity-epic{--rarity:#d2a7ff}.rarity-legendary{--rarity:#f3c969}.rarity-mythic{--rarity:#ff9ddd}
+.trophy.earned{border-color:var(--rarity,#478d66)}
+@media(max-width:640px){
+ .wrap{padding: max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(86px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+ .hero{margin:4px 0 12px;gap:4px}.hero h1{font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.07}.hero p{display:none}.eyebrow{font-size:.62rem;letter-spacing:.07em}.season{font-size:.7rem;padding:4px 8px}
+ .cloud-bar{padding:8px 10px;gap:5px;margin-bottom:12px}.cloud-bar .actions{gap:5px}.cloud-bar .btn{font-size:.75rem;padding:7px;min-height:44px}
+ .nav{position:fixed;z-index:90;inset:auto 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:0;padding:5px max(5px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:#0d1827f5;border-top:1px solid #35465b;box-shadow:0 -8px 24px #0005;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 1px;border:0;background:transparent;min-height:54px;border-radius:10px;font-size:.66rem;line-height:1.25;color:var(--muted)}
+ .nav-icon{display:block;font-size:1.35rem;line-height:1.15}.nav-mobile{display:block}.nav-desktop{display:none}.nav button.active{background:#173d32;color:#9cf4c5}.nav button[data-tab="entry"] .nav-icon{background:var(--green);color:#082016;border-radius:8px;width:33px;line-height:25px;font-weight:900}
+ .dashboard-layout:not(.hidden){display:flex;flex-direction:column;gap:12px}.dashboard-layout>.section{margin-top:0}.dash-profile{order:-4}.dash-profile>article:nth-child(2){display:none}.dash-stats{order:-3}.weekly-card{order:-2}.mobile-detail-toggle{display:block;order:-1;min-height:48px}.dash-detail{display:none}.details-open .dash-detail{display:grid}.details-open .dash-profile>article:nth-child(2){display:block}
+ .dash-stats{gap:8px}.dash-stats .card{padding:11px}.stat-value{font-size:1.4rem;overflow-wrap:anywhere}.dash-profile .stat-value{font-size:1.55rem}
+ .card{padding:13px;border-radius:15px}.grid{gap:10px}.section{margin-top:14px}.section h2,h2{font-size:1.13rem}.progress-head{gap:6px;overflow-wrap:anywhere}.btn,button{min-height:44px}.actions .btn{flex-grow:1}.formgrid{grid-template-columns:1fr}.field input,.field select,textarea{font-size:16px;min-height:48px}.field label{font-size:.88rem}.check{min-height:44px}
+ #activity-form .actions{display:grid;grid-template-columns:1fr auto}#activity-form .actions .btn{min-height:50px}.logitem{align-items:flex-start;flex-direction:column;gap:8px}.logitem .actions{width:100%}.logitem .actions .btn{flex:1}
+ .tablewrap table{min-width:0}.tablewrap td{overflow-wrap:anywhere;width:50%}.trophy .tag{white-space:normal}.trophy{padding:10px}.week-nav strong{font-size:.85rem}.weekly-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.weekly-kpis div{padding:7px}.weekly-kpis b{font-size:.83rem}.weekly-kpis small{font-size:.65rem}
+ .toast{bottom:calc(76px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 24px);text-align:center;z-index:100}
+ #cloud-gate{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}.gear-grid{grid-template-columns:1fr}.weekly-grid{grid-template-columns:1fr}
+ .avatar{flex-shrink:0}.record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){.nav button{font-size:.61rem}.trophies{grid-template-columns:1fr}.weekly-kpis{grid-template-columns:1fr 1fr}.cloud-bar .actions{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.profile-head{display:flex;align-items:center;gap:12px}.profile-head>div:last-child{min-width:0}.profile-avatar{width:76px;height:76px;flex:0 0 76px;border:1px solid #477d70;border-radius:20px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#315d59,#152b3b 70%)}.profile-avatar svg{width:66px;height:66px}@media(max-width:640px){.profile-avatar{width:63px;height:63px;flex-basis:63px}.profile-avatar svg{width:56px;height:56px}}
 </style>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="1000 FANFAN">
-<link rel="manifest" href="./manifest.webmanifest?v=32">
+<link rel="manifest" href="./manifest.webmanifest?v=33">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v31.png">
 </head>
 <body>
@@ -97,7 +135,7 @@
 <header class="hero"><div><div class="eyebrow">SAISON 01 · 01 JANVIER — 31 DÉCEMBRE 2027</div><h1>PROJECT <span style="color:var(--green)">1000</span> FANFAN</h1><p>THE ATHLETE RPG · Chaque séance fait progresser ton personnage.</p></div><div class="season">⚔️ QUÊTE PRINCIPALE : 1 000 KM</div></header>
 
 <div class="cloud-bar" id="cloud-bar">
-  <div><strong id="cloud-user-label">☁️ Sauvegarde en ligne</strong><br><small style="font-size:.72rem;color:var(--muted)">V3.2 · </small><small id="cloud-sync-status" aria-live="polite">Connexion requise</small></div>
+  <div><strong id="cloud-user-label">☁️ Sauvegarde en ligne</strong><br><small style="font-size:.72rem;color:var(--muted)">V3.3 · </small><small id="cloud-sync-status" aria-live="polite">Connexion requise</small></div>
   <div class="actions" style="margin:0"><button class="btn" id="cloud-refresh" type="button">↻ Synchroniser</button><button class="btn" id="cloud-logout" type="button">Se déconnecter</button></div>
 </div>
 <div class="card" id="cloud-conflict" hidden style="margin:0 0 14px;border-color:var(--gold)">
@@ -107,26 +145,26 @@
 <div class="actions"><button class="btn primary" id="cloud-keep-local">Garder cet appareil</button><button class="btn" id="cloud-keep-remote">Garder le cloud</button></div>
 </div>
 <nav class="nav" role="tablist" aria-label="Navigation">
-  <button class="active" role="tab" aria-selected="true" data-tab="dashboard">Dashboard</button>
-  <button role="tab" aria-selected="false" data-tab="entry">＋ Ajouter une activité</button>
-  <button role="tab" aria-selected="false" data-tab="history">Journal</button>
-  <button role="tab" aria-selected="false" data-tab="quests">Quêtes & trophées</button>
-  <button role="tab" aria-selected="false" data-tab="levels">💩 Niveaux</button>
-  <button role="tab" aria-selected="false" data-tab="backup">Détails des points</button>
+  <button class="active" role="tab" aria-selected="true" data-tab="dashboard" aria-label="Dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-desktop">Dashboard</span><span class="nav-mobile" aria-hidden="true">Accueil</span></button>
+  <button role="tab" aria-selected="false" data-tab="entry" aria-label="＋ Ajouter une activité"><span class="nav-icon" aria-hidden="true">＋</span><span class="nav-desktop">＋ Ajouter une activité</span><span class="nav-mobile" aria-hidden="true">Ajouter</span></button>
+  <button role="tab" aria-selected="false" data-tab="history" aria-label="Journal"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-desktop">Journal</span><span class="nav-mobile" aria-hidden="true">Journal</span></button>
+  <button role="tab" aria-selected="false" data-tab="quests" aria-label="Quêtes & trophées"><span class="nav-icon" aria-hidden="true">🏆</span><span class="nav-desktop">Quêtes & trophées</span><span class="nav-mobile" aria-hidden="true">Quêtes</span></button>
+  <button role="tab" aria-selected="false" data-tab="levels" aria-label="💩 Niveaux"><span class="nav-icon" aria-hidden="true">💩</span><span class="nav-desktop">💩 Niveaux</span><span class="nav-mobile" aria-hidden="true">RPG</span></button>
+  <button role="tab" aria-selected="false" data-tab="backup" aria-label="Détails des points"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-desktop">Détails des points</span><span class="nav-mobile" aria-hidden="true">Points</span></button>
 </nav>
 
-<section id="dashboard" class="tab">
-<div class="grid stats">
+<section id="dashboard" class="tab dashboard-layout">
+<div class="grid stats dash-stats">
  <article class="card"><div class="stat-label">🏃 Course + trails</div><div class="stat-value" id="s-run">0 km</div><div class="stat-sub" id="s-run-sub">0 % de l'objectif</div><div class="bar"><span id="b-run"></span></div></article>
  <article class="card"><div class="stat-label">⛰️ Dénivelé positif</div><div class="stat-value" id="s-elevation">0 m</div><div class="stat-sub">D+ cumulé en trail et randonnée</div><div class="bar"><span id="b-elevation"></span></div></article>
  <article class="card"><div class="stat-label">🚴 Vélo</div><div class="stat-value" id="s-bike">0 km</div><div class="stat-sub" id="s-bike-sub">0 % de l'objectif</div><div class="bar"><span id="b-bike"></span></div></article>
  <article class="card"><div class="stat-label">🎯 Sports annexes</div><div class="stat-value" id="s-extra">0</div><div class="stat-sub">Séances crossfit, raquette, golf, marche, natation</div><div class="bar"><span id="b-extra"></span></div></article>
 </div>
-<div class="grid two section">
- <article class="card"><h2>⭐ Profil joueur</h2><div class="stat-label">Niveau actuel</div><div class="stat-value" id="level-name">CROTTE DE VESTIAIRE</div><div class="progress-head"><span id="xp-total">0 XP</span><span id="xp-next">1 000 XP pour Joggeur de la cuvette</span></div><div class="bar"><span id="b-xp"></span></div><p class="hint" id="xp-note">Les XP sont calculés automatiquement à partir de tes activités.</p></article>
+<div class="grid two section dash-profile">
+ <article class="card"><h2>⭐ Profil joueur</h2><div class="profile-head"><div class="profile-avatar" id="profile-avatar" aria-hidden="true"></div><div><div class="stat-label" id="level-number">Niveau 1 / 15</div><div class="stat-value" id="level-name">CROTTE DE VESTIAIRE</div></div></div><div class="progress-head"><span id="xp-total">0 XP</span><span id="xp-next">1 000 XP pour Joggeur de la cuvette</span></div><div class="bar"><span id="b-xp"></span></div><div class="actions"><button type="button" class="btn primary" id="quick-add">＋ Ajouter une activité</button><button type="button" class="btn" id="quick-rpg">Mon personnage</button></div><p class="hint" id="xp-note">Les XP sont calculés automatiquement à partir de tes activités.</p></article>
  <article class="card"><h2>💪 Renforcement</h2><div class="progress-list" id="strength-progress"></div></article>
 </div>
-<div class="grid two section">
+<div class="grid two section dash-detail">
  <article class="card"><h2>📅 Progression course & trajectoire 2027</h2><div class="progress-head"><span>Objectif annuel : 1 000 km</span><strong id="run-percent">0 %</strong></div><div class="bar"><span id="b-run-big"></span></div><div id="pace-indicator"></div><div class="kpi-mini"><div><small>Attendu à date</small><b id="pace-expected">0 km</b></div><div><small>Distance restante</small><b id="run-left">1 000 km</b></div><div><small>Cible de la semaine</small><b id="pace-needed">—</b></div></div><p class="hint" id="run-pace" style="margin-bottom:0">Rythme indicatif : 83,3 km par mois.</p></article>
  <article class="card"><h2>🎯 Résumé de l'aventure</h2><div class="progress-list" id="summary-list"></div></article>
 </div>
@@ -135,20 +173,22 @@
  <div class="week-nav"><button id="week-prev" type="button" class="btn" aria-label="Semaine précédente">←</button><strong id="week-label">Semaine en cours</strong><button id="week-next" type="button" class="btn" aria-label="Semaine suivante">→</button></div>
  <div class="kpi-mini weekly-kpis"><div><small>Objectifs validés</small><b id="week-summary">0 / 6</b></div><div><small>Bonus des objectifs</small><b id="week-bonus">+0 / 180 XP</b></div><div><small>Régularité historique</small><b id="week-regular">+0 / 100 XP</b></div></div>
  <div class="grid weekly-grid" id="week-goals"></div>
- <p class="weekly-full" id="week-full">Bonus intégral : +50 XP si les 6 objectifs sont atteints</p>
+ <div class="week-mode"><span class="tag" id="week-mode">Normale</span><button class="btn" type="button" id="week-rest">Enregistrer une pause</button></div><p class="weekly-full" id="week-full">Bonus intégral : +50 XP si les 6 objectifs sont atteints</p>
  <p class="hint" id="week-status" style="margin-bottom:0"></p>
- <details class="weekly-explain"><summary>Comment les objectifs sont-ils adaptés ?</summary><p class="hint">Les 1 000 km annuels sont répartis avec plus de distance en été et moins en hiver. Les cibles de renforcement suivent aussi un rythme saisonnier. Chaque semaine utilise uniquement les activités des semaines antérieures : si tu es en avance, elle s'allège ; si tu es en retard, la hausse reste limitée à 20 % du plan. Pas de rattrapage forcé. Les semaines partielles sont proratisées. Rien n'est déduit si tu rates un objectif.</p></details>
+ <details class="weekly-explain"><summary>Comment les objectifs sont-ils adaptés ?</summary><p class="hint">Les 1 000 km annuels sont répartis avec plus de distance en été et moins en hiver. Les cibles de renforcement suivent aussi un rythme saisonnier. Chaque semaine utilise uniquement les activités des semaines antérieures : si tu es en avance, elle s'allège ; si tu es en retard, la hausse reste limitée à 20 % du plan. Pas de rattrapage forcé. Les semaines partielles sont proratisées. Rien n'est déduit si tu rates un objectif. Une pause déclarée allège les cibles de 25 %, trois jours distincts ou plus les allègent de 50 %. Les bonus adaptés sont proportionnels, mais les XP obtenus sur les cibles normales restent acquis tant que les activités correspondantes existent.</p></details>
 </div>
 
-<div class="grid two section">
+<button class="btn mobile-detail-toggle" id="mobile-details" aria-expanded="false" type="button">Afficher les statistiques détaillées ▾</button>
+<div class="grid two section dash-detail">
  <article class="card"><h2>🧙 Ton avatar évolutif</h2><div class="avatar-wrap"><div class="avatar" id="avatar-icon">🧑‍🚀</div><div class="avatar-info"><h3 id="avatar-title">Crotte de vestiaire</h3><p id="avatar-desc">Ton aventure commence ici.</p><span class="tag" id="avatar-stat">Niveau 1 · Crotte de vestiaire</span></div></div><p class="hint" style="margin-bottom:0">Ton apparence évolue automatiquement avec tes niveaux XP.</p></article>
  <article class="card"><h2>📈 Classement des disciplines</h2><div id="discipline-ranking"></div></article>
 </div>
-<div class="grid two section">
+<div class="grid two section dash-detail">
  <article class="card"><h2>🗓️ Calendrier d'entraînement</h2><div class="calendar-head"><button class="btn" id="cal-prev" aria-label="Mois précédent">←</button><strong id="cal-title">Janvier 2027</strong><button class="btn" id="cal-next" aria-label="Mois suivant">→</button></div><div class="calendar-grid" id="calendar"></div><div class="cal-legend"><span><i class="legend-dot" style="background:var(--green)"></i>Activité</span><span><i class="legend-dot" style="background:#64748b"></i>Repos</span><span><i class="legend-dot" style="background:#c084fc"></i>Pause / blessure</span><span><i class="legend-dot" style="background:#f3c969"></i>Aujourd'hui</span></div></article>
  <article class="card"><h2>🏅 Records personnels</h2><div class="record-grid" id="personal-records"></div></article>
 </div>
-<div class="section card"><div class="collection-heading"><h2>🏅 Trophées débloqués</h2><span class="tag" id="trophy-preview-count">0 / 110</span></div><div class="grid trophies" id="trophy-preview"></div><div class="actions"><button type="button" class="btn" id="open-trophies">Voir toute la collection</button></div></div>
+<div class="section card dash-detail"><div class="collection-heading"><h2>📊 Bilan mensuel</h2><select id="report-month" aria-label="Mois du bilan" style="width:auto;max-width:100%"></select></div><div class="record-grid" id="month-report" style="margin-top:12px"></div><p class="hint">Les durées, allures et vitesses ne tiennent compte que des sorties dont les données sont renseignées. Les XP affichés ici sont les XP directs.</p></div>
+<div class="section card dash-detail"><div class="collection-heading"><h2>🏅 Trophées débloqués</h2><span class="tag" id="trophy-preview-count">0 / 116</span></div><div class="grid trophies" id="trophy-preview"></div><div class="actions"><button type="button" class="btn" id="open-trophies">Voir toute la collection</button></div></div>
 </section>
 
 <section id="entry" class="tab hidden">
@@ -177,13 +217,14 @@
 <section id="quests" class="tab hidden"><div class="grid two"><article class="card"><h2>🗺️ Quêtes annuelles</h2><div class="progress-list" id="annual-quests"></div></article><article class="card"><h2>👑 Boss mensuels</h2><p class="hint">Les boss se valident automatiquement à partir de ton journal. Chaque boss rapporte 300 XP.</p><div id="monthly-quests"></div></article></div><div class="card section"><h2>🗺️ Carte des 12 mondes</h2><p class="hint">Chaque mois est un monde à conquérir. Les mondes s'illuminent dès que leur boss est vaincu.</p><div class="world-map" id="world-map"></div></div><div class="card section"><h2>🏆 Trophées emblématiques</h2><div class="grid trophies" id="all-trophies"></div></div>
 <div class="card section"><div class="collection-heading"><h2>🏅 Badges de progression annuelle</h2><span class="tag" id="milestone-counter">0 / 54</span></div><p class="hint">Chaque grand objectif possède ses propres paliers. Obtiens un badge à chaque étape : kilomètres, dénivelé, séances, répétitions ou gainage.</p>
 <div class="field" style="max-width:250px;margin:12px 0"><label for="badge-status-filter">Afficher les badges et défis</label><select id="badge-status-filter"><option value="all">Tous</option><option value="earned">Obtenus</option><option value="locked">À obtenir</option></select></div>
-<div id="milestone-badges"></div></div>
+<div class="field" style="max-width:250px;margin:12px 0"><label for="badge-rarity-filter">Rareté (toute la collection)</label><select id="badge-rarity-filter"><option value="all">Toutes</option><option value="common">Commun</option><option value="rare">Rare</option><option value="epic">Épique</option><option value="legendary">Légendaire</option><option value="mythic">Mythique</option></select></div><div id="milestone-badges"></div></div>
 <div class="card section"><div class="collection-heading"><h2>🎯 50 défis d'exploration</h2><span class="tag" id="discovery-counter">0 / 50</span></div><p class="hint">Des défis facultatifs pour découvrir des activités, varier les parcours et combiner les disciplines. Choisis ceux qui te correspondent.</p>
 <div class="field" style="max-width:250px;margin:12px 0"><label for="badge-sport-filter">Filtrer les défis</label><select id="badge-sport-filter"><option value="all">Toutes les disciplines</option><option>Course &amp; trail</option><option>Vélo</option><option>Natation</option><option>Renforcement</option><option>Crossfit</option><option>Randonnée</option><option>Raquette</option><option>Golf</option><option>Combinaisons</option></select></div>
 <div class="grid trophies" id="discovery-badges"></div></div>
+<div class="card section"><div class="collection-heading"><h2>🔮 Trophées secrets</h2><span class="tag" id="secret-counter">0 / 6</span></div><p class="hint">Les conditions exactes se dévoilent lorsque tu décroches un trophée. Aucun XP supplémentaire.</p><div class="grid trophies" id="secret-badges"></div></div>
 </section>
 
-<section id="levels" class="tab hidden"><div class="card"><h2>💩 Les rangs de la grosse performance</h2><p class="muted">Chaque niveau possède son propre avatar. Gagne des XP avec tes activités pour faire évoluer ta créature sportive.</p><div class="level-grid" id="level-list"></div></div></section>
+<section id="levels" class="tab hidden rpg-layout"><div class="card"><h2>💩 Les rangs de la grosse performance</h2><p class="muted">Chaque niveau possède son propre avatar. Gagne des XP avec tes activités pour faire évoluer ta créature sportive.</p><div class="level-grid" id="level-list"></div></div><div class="grid two section"><article class="card"><h2>🎒 Inventaire</h2><p class="hint">Objets débloqués par tes performances, sans bonus XP ni achats. Les récompenses suivent ton journal.</p><div class="gear-grid" id="gear-list"></div></article><article class="card"><h2>✦ Attributs du personnage</h2><p class="hint">Progression de saison sur 100, pas une mesure de condition physique.</p><div id="attribute-radar"></div><div id="attribute-list" class="progress-list"></div></article></div></section>
 
 <section id="backup" class="tab hidden"><div class="grid two"><article class="card"><h2>✨ Détail des points accumulés</h2><div class="points-total" id="points-total">0 XP</div><div id="points-breakdown"></div><p class="hint" id="points-weeks"></p><p class="hint">Total arrondi à l’entier inférieur. Les bonus sont recalculés d’après le journal, sans double comptage.</p></article><article class="card"><h2>⚙️ Règles de calcul XP</h2><div class="tablewrap"><table><tbody><tr><td>Course à pied</td><td>10 XP / km</td></tr><tr><td>Trail</td><td>12 XP / km + 1 XP / 10 m D+</td></tr><tr><td>Sortie longue ≥ 15 km</td><td>+50 XP</td></tr><tr><td>Vélo</td><td>2 XP / km + 1 XP / 20 m D+</td></tr><tr><td>Natation</td><td>60 XP / km</td></tr><tr><td>Crossfit</td><td>100 XP / séance</td></tr><tr><td>Marche / randonnée</td><td>5 XP / km + 1 XP / 10 m D+</td></tr><tr><td>Sport de raquette</td><td>100 XP / séance</td></tr><tr><td>Golf</td><td>100 XP / séance</td></tr><tr><td>Renforcement musculaire</td><td>100 XP / séance</td></tr><tr><td>Boss mensuel</td><td>+300 XP / boss</td></tr><tr><td>Semaine régulière*</td><td>+100 XP</td></tr><tr><td>Objectifs hebdo course</td><td>+50 XP distance et +20 XP jours</td></tr><tr><td>Objectifs hebdo renforcement</td><td>+15 XP par objectif (4)</td></tr><tr><td>Pack hebdomadaire complet</td><td>+50 XP supplémentaires</td></tr></tbody></table></div><p class="hint">*Semaine régulière : au moins 3 journées actives distinctes, dont au moins une course/trail active, sur une semaine calendaire. Comptabilisée une seule fois par semaine.</p><p class="hint">Les six objectifs adaptatifs rapportent jusqu’à 180 XP par semaine, bonus complet inclus. Les 100 XP de régularité restent cumulables. Les badges et défis de collection n’ajoutent pas de XP ; ils récompensent des activités dont les XP sont déjà comptabilisés.</p></article></div><div class="section"><article class="card"><h2>💾 Sauvegarde des données</h2><p class="muted">Les activités sont enregistrées sur cet appareil, puis synchronisées automatiquement avec ton compte Supabase.</p><div class="actions"><button class="btn primary" id="export-json">Exporter une sauvegarde JSON</button><button class="btn" id="export-csv">Exporter le journal CSV</button><button class="btn" id="cloud-legacy" hidden>Exporter l’ancienne copie locale</button><button class="btn" id="cloud-recovery-export">Exporter les conflits et modifications en attente</button></div><div class="field" style="margin-top:16px"><label for="import-file">Restaurer une sauvegarde JSON</label><input id="import-file" type="file" accept=".json,application/json"></div><div class="field" style="margin-top:16px"><label for="merge-file">Fusionner une ancienne sauvegarde JSON (ajouter uniquement les activités absentes)</label><input id="merge-file" type="file" accept=".json,application/json"></div><p class="hint">En cas de différence pour un même identifiant, la version actuelle est conservée. Vérifie les doublons éventuels avant de fusionner.</p><p class="hint">Conseil : exporte régulièrement le fichier JSON, notamment avant de changer de téléphone ou de navigateur. L'import valide les dates (2027) et borne les valeurs numériques aberrantes.</p></article></div><div class="card section"><h2>⚠️ Réinitialisation</h2><p class="muted">Cette action supprime les activités affichées, sur cet appareil et dans le cloud après synchronisation.</p><button class="btn danger" id="reset-all">Supprimer toutes les données</button></div></section>
 <div class="footer">PROJECT 1000 FANFAN · ATHLETE RPG 2027 · Les données sont synchronisées avec ton compte Supabase. Pense à exporter tes sauvegardes.</div>
@@ -510,7 +551,15 @@ const LEVELS=[
   {name:'Étron de compétition',xp:4500,desc:'Profil affûté, casque vissé : un spécimen taillé pour le podium.',gear:'🚴'},
   {name:'Champion du gros étron',xp:7000,desc:'Il soulève des trophées comme d’autres tirent la chasse.',gear:'🏆'},
   {name:'Machine à chier olympique',xp:10000,desc:'Une machine de guerre intestinale. Les records tremblent sur son passage.',gear:'🔥'},
-  {name:'Dieu vivant de la merde',xp:15000,desc:'Couronné maître suprême du stade et des sanitaires. Légende absolue.',gear:'👑'}
+  {name:'Seigneur des sanitaires',xp:14000,desc:'Le royaume des vestiaires est à ses pieds.',gear:'🛡️'},
+  {name:'Titan de la cuvette',xp:18500,desc:'Les kilomètres s’inclinent devant lui.',gear:'⚡'},
+  {name:'Empereur du transit',xp:24000,desc:'Il règne sur toutes les disciplines.',gear:'👑'},
+  {name:'Légende intestinale',xp:30000,desc:'Une légende dont on parle au ravitaillement.',gear:'🌟'},
+  {name:'Demi-dieu du caca',xp:36000,desc:'Mi-athlète, mi-mythe des toilettes.',gear:'🔱'},
+  {name:'Maître de la performance',xp:42000,desc:'La régularité est devenue son super-pouvoir.',gear:'💎'},
+  {name:'Divinité des sanitaires',xp:48000,desc:'Le trône doré est presque à lui.',gear:'☀️'},
+  {name:'Étron cosmique',xp:54000,desc:'Son aura dépasse la galaxie sportive.',gear:'🪐'},
+  {name:'Dieu vivant de la merde',xp:60000,desc:'Maître suprême du stade et des sanitaires.',gear:'👑'}
 ];
 
 let entries=[], calendarMonth=0, previousTrophies={};
@@ -680,10 +729,20 @@ function weeklyResults(list){
    ['plank','🧘','Gainage cumulé',stats.plank,s(1500,'plank',1),'min',15],
    ['strengthDays','🏋️','Jours de renforcement',stats.strengthDays,daysGoal,'j',15]
   ];
-  const goals=specs.map(([id,icon,label,value,target,unit,xp])=>({id,icon,label,value,target,unit,xp,done:value+1e-8>=target}));
-  const full=goals.every(g=>g.done),points=goals.reduce((a,g)=>a+(g.done?g.xp:0),0)+(full?50:0);
+  const mode=stats.pauses>=3?'recovery':stats.pauses>=1?'light':'normal';
+  const factor=mode==='recovery'?.5:mode==='light'?.75:1;
+  const goals=specs.map(([id,icon,label,value,normalTarget,unit,xp])=>{
+   const step=unit==='km'?.5:unit==='rép.'?5:1;
+   const target=Math.max(step,Math.round(normalTarget*factor/step)*step);
+   const done=value+1e-8>=target,normalDone=value+1e-8>=normalTarget;
+   return{id,icon,label,value,target,normalTarget,unit,xp,done,normalDone,earned:normalDone?xp:done?Math.round(xp*factor):0,possible:Math.round(xp*factor)};
+  });
+  const full=goals.every(g=>g.done),normalFull=goals.every(g=>g.normalDone);
+  const fullBonus=normalFull?50:full?Math.round(50*factor):0;
+  const points=goals.reduce((a,g)=>a+g.earned,0)+fullBonus;
+  const adaptedMax=goals.reduce((a,g)=>a+g.possible,0)+Math.round(50*factor);
   for(const key of Object.keys(prior))prior[key]+=stats[key];
-  return{...w,stats,goals,full,points,regularBonus:stats.regular?100:0};
+  return{...w,stats,goals,full,points,mode,factor,fullBonus,adaptedMax,regularBonus:stats.regular?100:0};
  });
 }
 const goalUnit=(v,unit)=>fmt(v,unit==='km'||unit==='min'?1:0)+' '+unit;
@@ -698,14 +757,16 @@ function renderWeekly(c){
  $('week-prev').disabled=idx===0;$('week-next').disabled=idx===c.weeks.length-1;
  $('week-current').disabled=idx===cur;
  $('week-bonus').textContent='+'+w.points+' / 180 XP';
+ $('week-mode').textContent=({normal:'Normale',light:'Allégée · −25 %',recovery:'Récupération · −50 %'})[w.mode];
+ $('week-rest').disabled=idx!==cur;
  $('week-regular').textContent='+'+w.regularBonus+' / 100 XP';
  $('week-summary').textContent=w.goals.filter(g=>g.done).length+' / 6';
  $('week-goals').innerHTML=w.goals.map(g=>{
   const width=Math.max(0,Math.min(100,g.value/g.target*100));
-  return '<div class="weekly-goal '+(g.done?'done':'')+'"><div class="weekly-goal-head"><b>'+g.icon+' '+esc(g.label)+'</b><span class="tag '+(g.done?'done':'')+'">'+(g.done?'✓ +'+g.xp+' XP':'+'+g.xp+' XP')+'</span></div><div class="progress-head"><span>'+goalUnit(g.value,g.unit)+'</span><strong>'+goalUnit(g.target,g.unit)+'</strong></div><div class="bar"><span style="width:'+width+'%"></span></div></div>';
+  return '<div class="weekly-goal '+(g.done?'done':'')+'"><div class="weekly-goal-head"><b>'+g.icon+' '+esc(g.label)+'</b><span class="tag '+(g.done?'done':'')+'">'+(g.done?'✓ +'+g.earned+' XP':'+'+g.possible+' XP')+'</span></div><div class="progress-head"><span>'+goalUnit(g.value,g.unit)+'</span><strong>'+goalUnit(g.target,g.unit)+'</strong></div><div class="bar"><span style="width:'+width+'%"></span></div></div>';
  }).join('');
- $('week-full').textContent=w.full?'✓ Semaine complète : +50 XP':'Bonus intégral : +50 XP si les 6 objectifs sont atteints';
- $('week-status').textContent=w.stats.pauses?'Une pause est enregistrée. Récupère sans pression : aucun malus, aucune séance à rattraper.':w.full?'Tous les objectifs sont atteints ! Tu peux profiter de ta récupération.':'Les cibles sont calculées selon la saison et les semaines passées ; tu peux les laisser incomplètes, sans malus.';
+ $('week-full').textContent=w.full?'✓ Semaine complète : +'+w.fullBonus+' XP':'Bonus intégral : +'+Math.round(50*w.factor)+' XP si les 6 objectifs sont atteints';
+ $('week-status').textContent=w.stats.pauses?'Pause enregistrée : cibles adaptées, bonus adapté jusqu’à '+w.adaptedMax+' XP. Les objectifs normaux déjà atteints conservent leurs XP. Aucune séance à rattraper.':w.full?'Tous les objectifs sont atteints ! Tu peux profiter de ta récupération.':'Les cibles sont calculées selon la saison et les semaines passées ; tu peux les laisser incomplètes, sans malus.';
 }
 /* ===================== COLLECTION DE PALIERS ET DÉFIS ===================== */
 const MILESTONE_DEFS=[
@@ -834,11 +895,84 @@ function trophyData(c){
     ['🎾','RACKET MASTER','Réaliser une séance de sport de raquette',entries.some(e=>e.sport==='racket')],
     ['👑','THE LEGEND','Valider tous les objectifs annuels',c.run>=1000&&c.bike>=1000&&c.swim>=20000&&entries.filter(e=>e.sport==='crossfit').length>=24&&entries.filter(e=>e.sport==='hike').length>=12&&entries.filter(e=>e.sport==='racket').length>=24&&entries.filter(e=>e.sport==='golf').length>=12&&c.squat>=5000&&c.push>=3000&&c.plank>=90000]
   ];
-  return [...originals,...milestoneData(c,entries),...discoveryData(c,entries)];
+  return [...originals,...milestoneData(c,entries),...discoveryData(c,entries),...secretData(c,entries)];
+}
+
+/* V3.3 — deterministic cosmetic RPG, no new persisted data */
+const RARITIES={common:'Commun',rare:'Rare',epic:'Épique',legendary:'Légendaire',mythic:'Mythique'};
+function badgeRarity(t){
+ const m=t[4];
+ if(m?.rarity)return m.rarity;
+ if(m?.kind==='milestone'){
+  const d=MILESTONE_DEFS.find(d=>d.group===m.group),i=d?d.levels.indexOf(m.target):0;
+  return ['common','rare','epic','legendary','mythic'][Math.max(0,Math.min(4,Math.round(i*4/Math.max(1,(d?.levels.length||1)-1))))];
+ }
+ if(m?.kind==='discovery'){
+  const legendary=['Titan des sentiers','Roi des sommets','Maillot à pois','Semi de légende','Explorateur multisport'];
+  const epic=['Grande échappée','Aquaman confirmé','Régularité de fer','Semaine musculaire','Raquettes multiples','Duathlon libre','Athlète hybride','Parcours complet','Golfeur régulier','Explorateur des sentiers'];
+  const common=['Premiers 5 km','Échappée 25','Première traversée','Cuisses de fer','Bras solides','Premier WOD','Pas à pas','Service gagnant','Le mur du padel','Volant éclair','Rebond rapide','Sur le green'];
+  return legendary.includes(t[1])?'legendary':epic.includes(t[1])?'epic':common.includes(t[1])?'common':'rare';
+ }
+ return t[1]==='THE LEGEND'?'mythic':t[1]==='RACKET MASTER'?'common':t[1]==='CENTURY RIDER'?'epic':'legendary';
+}
+function secretData(c,list){
+ const active=list.filter(e=>e.sport!=='pause'&&hasActivity(e));
+ const disciplines=new Set(active.map(e=>['run','trail'].includes(e.sport)?'course':e.sport));
+ const months=new Set(active.map(e=>e.date.slice(0,7)));
+ const defs=[
+ ['🌅','Premier chapitre','Pratiquer une activité durant trois mois distincts.',months.size>=3,'rare','L’aventure s’écrit au fil des mois.'],
+ ['🧭','Esprit curieux','Pratiquer six familles de disciplines différentes.',disciplines.size>=6,'epic','Sortir de ses habitudes.'],
+ ['🛡️','Le retour du héros','Reprendre une activité à une date ultérieure après une pause enregistrée.',list.some(p=>p.sport==='pause'&&active.some(e=>e.date>p.date)),'rare','Une pause ne ferme pas le livre.'],
+ ['🌈','Les quatre saisons','Pratiquer une activité dans chacun des quatre trimestres.',new Set(active.map(e=>Math.floor((+e.date.slice(5,7)-1)/3))).size===4,'epic','Un cycle complet.'],
+ ['🌟','L’encyclopédie sportive','Décrocher 25 défis d’exploration.',discoveryData(c,list).filter(t=>t[3]).length>=25,'legendary','La curiosité est une force.'],
+ ['👑','Gardien des mondes','Valider les douze boss mensuels.',c.monthStatus.every(m=>m.done),'mythic','Les douze mondes attendent leur gardien.']
+ ];
+ return defs.map(([icon,name,desc,done,rarity,hint])=>[icon,name,desc,done,{kind:'secret',rarity,hint}]);
+}
+function rpgAttributes(c,list){
+ const active=list.filter(e=>e.sport!=='pause'&&hasActivity(e));
+ const categories=new Set(active.map(e=>['run','trail'].includes(e.sport)?'course':e.sport));
+ const pct=(v,t)=>Math.min(100,Math.max(0,100*v/t));
+ return [
+ ['Endurance',(pct(c.run,1000)+pct(c.bike,1000))/2],
+ ['Force',(pct(c.squat,5000)+pct(c.push,3000)+pct(c.plank/60,1500))/3],
+ ['Dénivelé',pct(list.filter(e=>e.sport==='trail').reduce((n,e)=>n+e.elevation,0),10000)],
+ ['Polyvalence',pct(categories.size,8)],
+ ['Natation',pct(c.swim,20000)],
+ ['Régularité',pct(c.regularWeeks,52)]
+ ].map(([label,v])=>[label,Math.round(v)]);
+}
+function gearData(c,list){
+ const trail=list.filter(e=>e.sport==='trail').reduce((n,e)=>n+e.elevation,0);
+ const count=s=>list.filter(e=>e.sport===s&&hasActivity(e)).length;
+ return [
+ ['👟','Baskets du départ','100 km course / trail',c.run>=100],
+ ['🥾','Chaussures des cimes','2 000 m D+ trail',trail>=2000],
+ ['🚴','Casque de l’échappée','250 km vélo',c.bike>=250],
+ ['🥽','Lunettes de l’océan','4 km natation',c.swim>=4000],
+ ['🏋️','Haltères de fer','1 000 squats',c.squat>=1000],
+ ['🧤','Gants de titan','600 pompes',c.push>=600],
+ ['🛡️','Bouclier du tronc','300 min gainage',c.plank>=18000],
+ ['🎾','Raquette enchantée','6 séances raquette',count('racket')>=6],
+ ['⛳','Club doré','3 séances golf',count('golf')>=3],
+ ['🧭','Boussole des mondes','3 boss vaincus',c.monthStatus.filter(m=>m.done).length>=3],
+ ['🏅','Médaille de régularité','10 semaines régulières',c.regularWeeks>=10],
+ ['👑','Couronne cosmique','Niveau 15',level(c.xp).index===14]
+ ];
+}
+function renderRpg(c){
+ const gear=gearData(c,entries),attrs=rpgAttributes(c,entries);
+ $('gear-list').innerHTML=gear.map(([icon,name,desc,done])=>'<article class="gear-item '+(done?'earned':'locked')+'"><span class="gear-icon">'+icon+'</span><div><b>'+esc(name)+'</b><small>'+esc(desc)+'</small><span class="tag '+(done?'done':'lock')+'">'+(done?'✓ Obtenu':'À obtenir')+'</span></div></article>').join('');
+ const xy=(i,r)=>[100+Math.cos(-Math.PI/2+i*Math.PI/3)*r,100+Math.sin(-Math.PI/2+i*Math.PI/3)*r];
+ const poly=values=>values.map((v,i)=>xy(i,v).map(x=>x.toFixed(1)).join(',')).join(' ');
+ $('attribute-radar').innerHTML='<svg class="radar" viewBox="0 0 200 200" role="img" aria-label="Radar de progression des six attributs">'+[20,40,60,80].map(r=>'<polygon points="'+poly(Array(6).fill(r))+'" fill="none" stroke="#394a60"/>').join('')+attrs.map((a,i)=>'<line x1="100" y1="100" x2="'+xy(i,80)[0]+'" y2="'+xy(i,80)[1]+'" stroke="#394a60"/>').join('')+'<polygon points="'+poly(attrs.map(a=>a[1]*.8))+'" fill="#57d69a55" stroke="#57d69a" stroke-width="2"/>'+attrs.map((a,i)=>'<text x="'+xy(i,93)[0]+'" y="'+(xy(i,93)[1]+3)+'" text-anchor="middle" font-size="10" fill="#eef4fb">'+(i+1)+'</text>').join('')+'</svg>';
+ $('attribute-list').innerHTML=attrs.map(([label,value],i)=>progress((i+1)+'. '+label,value,100,'pts')).join('');
 }
 
 /* ======================== RENDU VISUEL ======================== */
+let avatarSerial=0;
 function avatarSvg(index){
+  const serial=++avatarSerial;
   const accessories=[
     '<path d="M24 24 Q50 2 76 24" fill="none" stroke="#e9f2ff" stroke-width="6" stroke-linecap="round"/><text x="50" y="17" text-anchor="middle" font-size="13">🧦</text>',
     '<path d="M18 45 L4 35 M82 45 L96 35" stroke="#e9f2ff" stroke-width="5" stroke-linecap="round"/><path d="M15 76h22l-5 8H12z M63 76h22l5 8H60z" fill="#57d69a"/><text x="50" y="18" text-anchor="middle" font-size="17">🏃</text>',
@@ -848,7 +982,9 @@ function avatarSvg(index){
     '<path d="M23 32 Q10 13 29 5 Q28 20 42 23 Q35 5 51 0 Q49 18 62 22 Q65 7 78 8 Q72 25 77 34" fill="#ff7c42" stroke="#ffd36a" stroke-width="3"/><text x="50" y="17" text-anchor="middle" font-size="14">🔥</text>',
     '<path d="M20 24 L28 5 L42 17 L50 0 L58 17 L72 5 L80 24z" fill="#f3c969" stroke="#fff0ad" stroke-width="3"/><circle cx="50" cy="15" r="5" fill="#ff7c82"/>'
   ];
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="Avatar niveau ${index+1}"><defs><linearGradient id="poop${index}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b87945"/><stop offset="1" stop-color="#68402d"/></linearGradient></defs><path d="M22 82 Q10 77 16 63 Q19 53 33 51 Q20 42 31 32 Q37 25 46 31 Q42 17 53 15 Q65 13 65 29 Q80 26 82 40 Q84 50 72 55 Q91 61 85 76 Q81 88 65 88H34Q26 88 22 82Z" fill="url(#poop${index})" stroke="#e0aa72" stroke-width="3"/><ellipse cx="39" cy="57" rx="4" ry="6" fill="#201a18"/><ellipse cx="62" cy="57" rx="4" ry="6" fill="#201a18"/><path d="M42 70 Q50 78 60 69" fill="none" stroke="#201a18" stroke-width="3" stroke-linecap="round"/>${accessories[index]}<path d="M24 84 Q50 94 76 84" fill="none" stroke="#f3c969" stroke-width="2" opacity=".8"/></svg>`;
+  const extra=index>=7?'<circle cx="50" cy="50" r="44" fill="none" stroke="'+(index>=12?'#f3c969':'#79b9ff')+'" stroke-width="2" stroke-dasharray="'+(index+2)+' 5"/><text x="50" y="24" text-anchor="middle" font-size="21">'+LEVELS[index].gear+'</text>':'';
+  const accessory=accessories[Math.min(index,6)];
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="Avatar niveau ${index+1}"><defs><linearGradient id="poop${serial}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b87945"/><stop offset="1" stop-color="#68402d"/></linearGradient></defs><path d="M22 82 Q10 77 16 63 Q19 53 33 51 Q20 42 31 32 Q37 25 46 31 Q42 17 53 15 Q65 13 65 29 Q80 26 82 40 Q84 50 72 55 Q91 61 85 76 Q81 88 65 88H34Q26 88 22 82Z" fill="url(#poop${serial})" stroke="#e0aa72" stroke-width="3"/><ellipse cx="39" cy="57" rx="4" ry="6" fill="#201a18"/><ellipse cx="62" cy="57" rx="4" ry="6" fill="#201a18"/><path d="M42 70 Q50 78 60 69" fill="none" stroke="#201a18" stroke-width="3" stroke-linecap="round"/>${accessory}${extra}<path d="M24 84 Q50 94 76 84" fill="none" stroke="#f3c969" stroke-width="2" opacity=".8"/></svg>`;
 }
 function progress(label,val,target,unit){
   const p=Math.min(100,val/target*100);
@@ -864,6 +1000,7 @@ function renderLevels(xp){
 function renderAvatar(c){
   const l=level(c.xp),t=LEVELS[l.index];
   $('avatar-icon').innerHTML=avatarSvg(l.index);
+  $('profile-avatar').innerHTML=avatarSvg(l.index);
   $('avatar-title').textContent=t.name;
   $('avatar-desc').textContent=t.desc;
   $('avatar-stat').textContent=`Niveau ${l.index+1} · ${l.name}`;
@@ -979,9 +1116,11 @@ function renderHistory(){
 
 /* ===================== RENDU COLLECTIONS & TRAJECTOIRE ===================== */
 function badgeCard(t){
+ const rarity=badgeRarity(t);
+ if(t[4]?.kind==='secret'&&!t[3])return '<article class="trophy locked rarity-'+rarity+'"><span class="medal">🔒</span><b>Trophée mystère</b><small class="muted">'+esc(t[4].hint)+'</small><span class="rarity-label">'+RARITIES[rarity]+'</span></article>';
  const meta=t[4],withProgress=meta&&meta.target!==null&&meta.target!==undefined&&meta.target>0;
  const ratio=withProgress?Math.min(100,Math.max(0,meta.value/meta.target*100)):0;
- return '<article class="trophy '+(t[3]?'earned':'locked')+'" data-trophy="'+esc(t[1])+'"><div class="trophy-top"><span class="medal">'+esc(t[0])+'</span><span class="tag '+(t[3]?'done':'lock')+'">'+(t[3]?'✓ Obtenu':'À obtenir')+'</span></div><b>'+esc(t[1])+'</b><small class="muted">'+esc(t[2])+'</small>'+(withProgress?'<div class="trophy-progress"><span>'+goalUnit(meta.value,meta.unit)+'</span><strong>'+goalUnit(meta.target,meta.unit)+'</strong></div><div class="bar"><span style="width:'+ratio+'%"></span></div>':'')+'</article>';
+ return '<article class="trophy rarity-'+rarity+' '+(t[3]?'earned':'locked')+'" data-trophy="'+esc(t[1])+'"><div class="trophy-top"><span class="medal">'+esc(t[0])+'</span><span class="tag '+(t[3]?'done':'lock')+'">'+(t[3]?'✓ Obtenu':'À obtenir')+'</span></div><b>'+esc(t[1])+'</b><span class="rarity-label">'+RARITIES[rarity]+'</span><small class="muted">'+esc(t[2])+'</small>'+(withProgress?'<div class="trophy-progress"><span>'+goalUnit(meta.value,meta.unit)+'</span><strong>'+goalUnit(meta.target,meta.unit)+'</strong></div><div class="bar"><span style="width:'+ratio+'%"></span></div>':'')+'</article>';
 }
 function renderBadgeCollections(trophies){
  const original=trophies.filter(t=>!t[4]), milestones=trophies.filter(t=>t[4]?.kind==='milestone'), discovery=trophies.filter(t=>t[4]?.kind==='discovery');
@@ -992,8 +1131,12 @@ function renderBadgeCollections(trophies){
  $('all-trophies').innerHTML=original.map(badgeCard).join('');
  $('milestone-counter').textContent=count(milestones)+' / '+milestones.length;
  $('discovery-counter').textContent=count(discovery)+' / '+discovery.length;
- const status=$('badge-status-filter').value,group=$('badge-sport-filter').value;
- const statusMatches=t=>status==='all'||(status==='earned'&&t[3])||(status==='locked'&&!t[3]);
+ const status=$('badge-status-filter').value||'all',group=$('badge-sport-filter').value||'all',rarity=$('badge-rarity-filter').value||'all';
+ const secrets=trophies.filter(t=>t[4]?.kind==='secret');
+ $('secret-counter').textContent=count(secrets)+' / '+secrets.length;
+ const statusMatches=t=>(rarity==='all'||badgeRarity(t)===rarity)&&(status==='all'||(status==='earned'&&t[3])||(status==='locked'&&!t[3]));
+ $('secret-badges').innerHTML=secrets.filter(statusMatches).map(badgeCard).join('')||'<p class="muted">Aucun trophée pour ces filtres.</p>';
+ $('all-trophies').innerHTML=original.filter(statusMatches).map(badgeCard).join('')||'<p class="muted">Aucun trophée pour ces filtres.</p>';
  const filteredMilestones=milestones.filter(statusMatches);
  const byGroup=new Map();
  for(const t of filteredMilestones){const g=t[4].group;if(!byGroup.has(g))byGroup.set(g,[]);byGroup.get(g).push(t);}
@@ -1029,6 +1172,16 @@ function renderPointsDetails(c){
  $('points-weeks').textContent=c.weeks.filter(w=>w.full).length+' semaine(s) complète(s) · '+c.regularWeeks+' semaine(s) régulière(s)';
 }
 
+function renderMonthReport(){
+ const m=$('report-month').value||String(new Date(getSeasonReference()).getUTCMonth()+1).padStart(2,'0');
+ const list=entries.filter(e=>e.date.slice(5,7)===m&&e.sport!=='pause');
+ const runs=list.filter(e=>runDistance(e)>0),bikes=list.filter(e=>e.sport==='bike'),timedRun=runs.filter(e=>e.minutes>0),timedBike=bikes.filter(e=>e.minutes>0&&e.km>0);
+ const total=(arr,k)=>arr.reduce((a,e)=>a+(Number(e[k])||0),0);
+ const pace=timedRun.length?Math.round(total(timedRun,'minutes')*60/total(timedRun,'km')):null;
+ const speed=timedBike.length?total(timedBike,'km')*60/total(timedBike,'minutes'):null;
+ const data=[['Course + trail',fmt(total(runs,'km'),1)+' km'],['Vélo',fmt(total(bikes,'km'),1)+' km'],['D+ total',fmt(total(list,'elevation'),0)+' m'],['Natation',fmt(total(list.filter(e=>e.sport==='swim'),'meters'),0)+' m'],['Durée renseignée',fmt(total(list,'minutes')/60,1)+' h'],['Allure course / trail',pace===null?'—':Math.floor(pace/60)+':'+String(pace%60).padStart(2,'0')+' /km'],['Vitesse vélo',speed===null?'—':fmt(speed,1)+' km/h'],['Jours actifs',String(new Set(list.filter(hasActivity).map(e=>e.date)).size)],['XP directs',fmt(list.reduce((a,e)=>a+xpEntry(e),0),0)+' XP']];
+ $('month-report').innerHTML=data.map(([label,value])=>'<div class="record"><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>').join('');
+}
 function render(){
   const c=calc();
   [['run',c.run,1000],['bike',c.bike,1000]].forEach(([k,v,t])=>{
@@ -1049,6 +1202,7 @@ function render(){
 
   const l=level(c.xp);
   $('level-name').textContent=l.name;
+  $('level-number').textContent='Niveau '+(l.index+1)+' / '+LEVELS.length;
   $('xp-total').textContent=c.xp.toLocaleString('fr-FR')+' XP';
   $('xp-next').textContent=l.next?(l.next[1]-c.xp).toLocaleString('fr-FR')+' XP pour '+l.next[0]:'Niveau maximum atteint';
   $('b-xp').style.width=(l.next?Math.min(100,(c.xp-l.current)/(l.next[1]-l.current)*100):100)+'%';
@@ -1058,6 +1212,7 @@ function render(){
 
   const trophies=trophyData(c);
   renderAvatar(c);
+  renderRpg(c);
   renderRanking();
   renderRecords();
   renderCalendar();
@@ -1071,6 +1226,7 @@ function render(){
 
   renderPaceAndWeek(c);
   renderPointsDetails(c);
+  renderMonthReport();
   renderHistory();
 }
 
@@ -1078,7 +1234,7 @@ function render(){
 function renderSportFields(sport,data={}){
   const f=$('sport-fields'), extra=$('sport-extra-options');
   let html='';
-  const field=(id,label,placeholder,step='1')=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" min="0" step="${step}" placeholder="${placeholder}" value="${esc(data[id]??'')}"></div>`;
+  const field=(id,label,placeholder,step='1')=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="${step==='1'?'numeric':'decimal'}" min="0" step="${step}" placeholder="${placeholder}" value="${esc(data[id]??'')}"></div>`;
   if(['run','trail','bike','hike'].includes(sport)) html+=field('km',sport==='bike'?'Distance vélo (km)':sport==='hike'?'Distance marche / rando (km)':'Distance parcourue (km)','ex. 8.5','0.01');
   if(['trail','hike','bike'].includes(sport)) html+=field('elevation','Dénivelé positif D+ (m)','ex. 450');
   if(sport==='swim') html+=field('meters','Distance natation (mètres)','ex. 1 500','25');
@@ -1132,11 +1288,12 @@ $('activity-form').addEventListener('submit',e=>{
     tournament:!!$('opt-tournament')?.checked,
     notes:editingOriginal?.notes||''
   });
+  if(!editingOriginal&&item.sport==='strength'&&!item.squat&&!item.push&&!item.plank){toast('Indique au moins un exercice de renforcement.');return}
   if(item.sport!=='pause'&&!hasActivity(item)&&!item.notes){toast('Renseigne au moins une donnée d’activité.');return}
-  if(editingOriginal&&sameEntry(item,editingOriginal)){resetForm();showTab('dashboard');return;}
+  if(editingOriginal&&sameEntry(item,editingOriginal)){resetForm();showTab('dashboard');window.scrollTo({top:0,behavior:'auto'});return;}
   const i=entries.findIndex(x=>x.id===item.id);
   if(i>=0) entries[i]=item; else entries.push(item);
-  if(!save(editingOriginal))return; resetForm(); showTab('dashboard');
+  if(!save(editingOriginal))return; resetForm(); showTab('dashboard');window.scrollTo({top:0,behavior:'auto'});
   toast('Activité enregistrée sur cet appareil · synchronisation automatique.');
 });
 $('cancel-edit').addEventListener('click',resetForm);
@@ -1171,7 +1328,12 @@ function showTab(id){
   });
   if(['dashboard','quests','history','levels'].includes(id)) render();
 }
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:0,behavior:'auto'});}));
+$('quick-add').addEventListener('click',()=>{showTab('entry');window.scrollTo({top:0,behavior:'auto'});});
+$('quick-rpg').addEventListener('click',()=>{showTab('levels');window.scrollTo({top:0,behavior:'auto'});});
+$('week-rest').addEventListener('click',()=>{if(editingOriginal||$('edit-id').value){toast('Termine ou annule la modification en cours.');showTab('entry');return;}showTab('entry');$('sport').value='pause';renderSportFields('pause');window.scrollTo({top:0,behavior:'auto'});});
+let mobileDetails=false;
+$('mobile-details').addEventListener('click',()=>{mobileDetails=!mobileDetails;$('dashboard').classList.toggle('details-open',mobileDetails);$('mobile-details').setAttribute('aria-expanded',String(mobileDetails));$('mobile-details').textContent=mobileDetails?'Masquer les statistiques détaillées ▴':'Afficher les statistiques détaillées ▾';});
 
 /* ======================== FILTRES JOURNAL ======================== */
 Object.entries(SPORT).forEach(([k,v])=>{
@@ -1180,6 +1342,9 @@ Object.entries(SPORT).forEach(([k,v])=>{
 MONTHS.forEach((m,i)=>{
   const o=document.createElement('option');o.value=String(i+1).padStart(2,'0');o.textContent=m;$('filter-month').appendChild(o);
 });
+MONTHS.forEach((m,i)=>{const o=document.createElement('option');o.value=String(i+1).padStart(2,'0');o.textContent=m;$('report-month').appendChild(o);});
+$('report-month').value=String(new Date(getSeasonReference()).getUTCMonth()+1).padStart(2,'0');
+$('report-month').addEventListener('change',renderMonthReport);
 ['filter-search','filter-sport','filter-month','filter-sort'].forEach(id=>{
   $(id).addEventListener('input',renderHistory);
   $(id).addEventListener('change',renderHistory);
@@ -1237,7 +1402,7 @@ $('week-prev').addEventListener('click',()=>moveWeek(-1));
 $('week-next').addEventListener('click',()=>moveWeek(1));
 $('week-current').addEventListener('click',()=>{selectedWeek=null;renderWeekly(calc());});
 $('open-trophies').addEventListener('click',()=>{showTab('quests');window.scrollTo({top:0,behavior:'smooth'});});
-['badge-status-filter','badge-sport-filter'].forEach(id=>$(id).addEventListener('change',()=>renderBadgeCollections(trophyData(calc()))));
+['badge-status-filter','badge-sport-filter','badge-rarity-filter'].forEach(id=>$(id).addEventListener('change',()=>renderBadgeCollections(trophyData(calc()))));
 let lastRefDate=getSeasonReference();
 setInterval(()=>{if(!document.hidden){const today=getSeasonReference();if(today!==lastRefDate){lastRefDate=today;render();}}},60000);
 
