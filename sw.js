@@ -1,7 +1,7 @@
-const CACHE='project1000-fanfan-supabase-v331';
+const CACHE='project1000-fanfan-supabase-v332';
 const PREFIX='project1000-fanfan-supabase-';
 const SDK='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-const ASSETS=['./','./avatars-3d-v331.png','./index.html','./manifest.webmanifest?v=33','./favicon-v31.png','./apple-touch-icon-v31.png','./icon-192-v31.png','./icon-512-v31.png'];
+const ASSETS=['./','./avatars-3d-v331.png','./index.html','./manifest.webmanifest?v=332','./favicon-v332.png','./apple-touch-icon-v332.png','./icon-192-v332.png','./icon-512-v332.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));
