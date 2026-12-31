@@ -132,12 +132,25 @@
 @media(prefers-reduced-motion:no-preference){.profile-avatar.promoted{animation:rise-rank 1.15s ease-out}}
 @media(max-width:620px){.level-art{width:clamp(72px,22vw,98px);height:clamp(72px,22vw,98px);flex-basis:clamp(72px,22vw,98px)}.level-card{gap:10px;padding:11px}.level-meta{overflow-wrap:anywhere}.profile-avatar{width:72px;height:72px;flex-basis:72px}.figure-panel{padding:12px}}
 
+.reward-strip{margin-bottom:14px;border-color:#487464;background:linear-gradient(125deg,#14332e,#101a29)}
+.reward-strip h2{font-size:1.15rem}.reward-strip .hint{margin-bottom:0}
+#reward-sum{color:var(--gold);font-size:1.3rem}.reward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.reward-grid>div{background:#0d1827;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.reward-grid small,.reward-grid b{display:block}.reward-grid small{color:#b4c3d6}.reward-grid b{margin:4px 0;color:var(--green)}
+.reward-detail summary{cursor:pointer;color:var(--green);padding:12px 0}
+#points-breakdown .mission b,#rarity-breakdown .mission b{text-align:right;flex-shrink:0}
+.reward-goal{display:block;font-size:.78rem;color:var(--gold)}
+@media(max-width:680px){.reward-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.reward-grid>div{padding:9px}#points-breakdown .mission,#rarity-breakdown .mission{font-size:.84rem;gap:6px}}
+#xp-preview{margin-top:14px;padding:14px;border:1px solid #347658;border-radius:14px;background:#10292a}
+#xp-preview strong{font-size:1.28rem;color:var(--green)}#xp-preview small,.sport-rank small{color:#b4c3d6}
+.preview-row{display:flex;justify-content:space-between;font-size:.88rem;margin:5px 0;gap:6px}
+#xp-preview .warn{color:var(--gold);margin:7px 0 0}.sport-rank{padding:9px 0;border-bottom:1px solid var(--line)}.sport-rank .rank-bar{margin:6px 0}.sport-rank strong{flex-shrink:0}.sport-rank small{font-size:.77rem}
 </style>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="1000 FANFAN">
-<link rel="manifest" href="./manifest.webmanifest?v=332">
+<link rel="manifest" href="./manifest.webmanifest?v=350">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v332.png">
 </head>
 <body>
@@ -163,7 +176,7 @@
 <header class="hero"><div><div class="eyebrow">SAISON 01 · 01 JANVIER — 31 DÉCEMBRE 2027</div><h1>PROJECT <span style="color:var(--green)">1000</span> FANFAN</h1><p>THE ATHLETE RPG · Chaque séance fait progresser ton personnage.</p></div><div class="season">⚔️ QUÊTE PRINCIPALE : 1 000 KM</div></header>
 
 <div class="cloud-bar" id="cloud-bar">
-  <div><strong id="cloud-user-label">☁️ Sauvegarde en ligne</strong><br><small style="font-size:.72rem;color:var(--muted)">V3.3.2 · </small><small id="cloud-sync-status" aria-live="polite">Connexion requise</small></div>
+  <div><strong id="cloud-user-label">☁️ Sauvegarde en ligne</strong><br><small style="font-size:.72rem;color:var(--muted)">V3.5 · </small><small id="cloud-sync-status" aria-live="polite">Connexion requise</small></div>
   <div class="actions" style="margin:0"><button class="btn" id="cloud-refresh" type="button">↻ Synchroniser</button><button class="btn" id="cloud-logout" type="button">Se déconnecter</button></div>
 </div>
 <div class="card" id="cloud-conflict" hidden style="margin:0 0 14px;border-color:var(--gold)">
@@ -229,8 +242,7 @@
 </div>
 <div id="sport-fields" class="formgrid" style="margin-top:12px"></div>
 <div id="sport-extra-options" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px"></div>
-<div class="actions"><button class="btn primary" type="submit" id="save-btn">Enregistrer l'activité</button><button class="btn" type="button" id="cancel-edit">Annuler</button></div><p class="hint">XP : course 10/km ; trail 12/km + bonus D+ (1 XP / 10 m) ; sortie longue ≥ 15 km +50 XP ; vélo 2/km + 1 XP / 20 m D+ ; natation 60/km ; crossfit, raquette et golf 100/séance ; marche/rando 5/km + bonus D+. Le trail compte aussi dans les 1 000 km de course.</p>
-</form></div></section>
+<div id="xp-preview" aria-live="polite" aria-atomic="true"></div><div class="actions"><button class="btn primary" type="submit" id="save-btn">Enregistrer l'activité</button><button class="btn" type="button" id="cancel-edit">Annuler</button></div><p class="hint">Estimation selon ton journal actuel. Retrouve le barème dans Détails des points.</p></form></div></section>
 
 <section id="history" class="tab hidden"><div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>📖 Journal d'entraînement</h2><span class="tag" id="log-count">0 activité(s)</span></div>
@@ -242,19 +254,19 @@
 </div>
 <div id="log-list"></div></div></section>
 
-<section id="quests" class="tab hidden"><div class="grid two"><article class="card"><h2>🗺️ Quêtes annuelles</h2><div class="progress-list" id="annual-quests"></div></article><article class="card"><h2>👑 Boss mensuels</h2><p class="hint">Les boss se valident automatiquement à partir de ton journal. Chaque boss rapporte 300 XP.</p><div id="monthly-quests"></div></article></div><div class="card section"><h2>🗺️ Carte des 12 mondes</h2><p class="hint">Chaque mois est un monde à conquérir. Les mondes s'illuminent dès que leur boss est vaincu.</p><div class="world-map" id="world-map"></div></div><div class="card section"><h2>🏆 Trophées emblématiques</h2><div class="grid trophies" id="all-trophies"></div></div>
+<section id="quests" class="tab hidden"><article class="card reward-strip"><div class="collection-heading"><h2>Récompenses de saison</h2><strong id="reward-sum"></strong></div><div class="reward-grid" id="reward-grid"></div><p class="hint">Les paliers, défis, trophées et secrets rapportent chacun le montant affiché sur leur carte. Les bonus de saison s’y ajoutent automatiquement.</p></article><div class="grid two"><article class="card"><h2>🗺️ Quêtes annuelles</h2><div class="progress-list" id="annual-quests"></div></article><article class="card"><h2>👑 Boss mensuels</h2><p class="hint">Les boss se valident automatiquement à partir de ton journal. Chaque boss rapporte 300 XP. La série complète ajoute 1 500 XP.</p><div id="monthly-quests"></div></article></div><div class="card section"><h2>🗺️ Carte des 12 mondes</h2><p class="hint">Chaque mois est un monde à conquérir. Les mondes s'illuminent dès que leur boss est vaincu.</p><div class="world-map" id="world-map"></div></div><div class="card section"><h2>🏆 Trophées emblématiques</h2><div class="grid trophies" id="all-trophies"></div></div>
 <div class="card section"><div class="collection-heading"><h2>🏅 Badges de progression annuelle</h2><span class="tag" id="milestone-counter">0 / 54</span></div><p class="hint">Chaque grand objectif possède ses propres paliers. Obtiens un badge à chaque étape : kilomètres, dénivelé, séances, répétitions ou gainage.</p>
 <div class="field" style="max-width:250px;margin:12px 0"><label for="badge-status-filter">Afficher les badges et défis</label><select id="badge-status-filter"><option value="all">Tous</option><option value="earned">Obtenus</option><option value="locked">À obtenir</option></select></div>
 <div class="field" style="max-width:250px;margin:12px 0"><label for="badge-rarity-filter">Rareté (toute la collection)</label><select id="badge-rarity-filter"><option value="all">Toutes</option><option value="common">Commun</option><option value="rare">Rare</option><option value="epic">Épique</option><option value="legendary">Légendaire</option><option value="mythic">Mythique</option></select></div><div id="milestone-badges"></div></div>
 <div class="card section"><div class="collection-heading"><h2>🎯 50 défis d'exploration</h2><span class="tag" id="discovery-counter">0 / 50</span></div><p class="hint">Des défis facultatifs pour découvrir des activités, varier les parcours et combiner les disciplines. Choisis ceux qui te correspondent.</p>
 <div class="field" style="max-width:250px;margin:12px 0"><label for="badge-sport-filter">Filtrer les défis</label><select id="badge-sport-filter"><option value="all">Toutes les disciplines</option><option>Course &amp; trail</option><option>Vélo</option><option>Natation</option><option>Renforcement</option><option>Crossfit</option><option>Randonnée</option><option>Raquette</option><option>Golf</option><option>Combinaisons</option></select></div>
 <div class="grid trophies" id="discovery-badges"></div></div>
-<div class="card section"><div class="collection-heading"><h2>🔮 Trophées secrets</h2><span class="tag" id="secret-counter">0 / 6</span></div><p class="hint">Les conditions exactes se dévoilent lorsque tu décroches un trophée. Aucun XP supplémentaire.</p><div class="grid trophies" id="secret-badges"></div></div>
+<div class="card section"><div class="collection-heading"><h2>🔮 Trophées secrets</h2><span class="tag" id="secret-counter">0 / 6</span></div><p class="hint">Les conditions exactes se dévoilent lorsque tu décroches un trophée. Chaque secret rapporte les XP de sa rareté.</p><div class="grid trophies" id="secret-badges"></div></div>
 </section>
 
 <section id="levels" class="tab hidden rpg-layout"><div class="card"><h2>💩 Les rangs de la grosse performance</h2><p class="muted">Touche une figurine pour agrandir sa carte et parcourir les 15 niveaux.</p><div class="level-grid" id="level-list"></div></div><div class="grid two section"><article class="card"><h2>🎒 Inventaire</h2><p class="hint">Objets débloqués par tes performances, sans bonus XP ni achats. Les récompenses suivent ton journal.</p><div class="gear-grid" id="gear-list"></div></article><article class="card"><h2>✦ Attributs du personnage</h2><p class="hint">Progression de saison sur 100, pas une mesure de condition physique.</p><div id="attribute-radar"></div><div id="attribute-list" class="progress-list"></div></article></div></section>
 
-<section id="backup" class="tab hidden"><div class="grid two"><article class="card"><h2>✨ Détail des points accumulés</h2><div class="points-total" id="points-total">0 XP</div><div id="points-breakdown"></div><p class="hint" id="points-weeks"></p><p class="hint">Total arrondi à l’entier inférieur. Les bonus sont recalculés d’après le journal, sans double comptage.</p></article><article class="card"><h2>⚙️ Règles de calcul XP</h2><div class="tablewrap"><table><tbody><tr><td>Course à pied</td><td>10 XP / km</td></tr><tr><td>Trail</td><td>12 XP / km + 1 XP / 10 m D+</td></tr><tr><td>Sortie longue ≥ 15 km</td><td>+50 XP</td></tr><tr><td>Vélo</td><td>2 XP / km + 1 XP / 20 m D+</td></tr><tr><td>Natation</td><td>60 XP / km</td></tr><tr><td>Crossfit</td><td>100 XP / séance</td></tr><tr><td>Marche / randonnée</td><td>5 XP / km + 1 XP / 10 m D+</td></tr><tr><td>Sport de raquette</td><td>100 XP / séance</td></tr><tr><td>Golf</td><td>100 XP / séance</td></tr><tr><td>Renforcement musculaire</td><td>100 XP / séance</td></tr><tr><td>Boss mensuel</td><td>+300 XP / boss</td></tr><tr><td>Semaine régulière*</td><td>+100 XP</td></tr><tr><td>Objectifs hebdo course</td><td>+50 XP distance et +20 XP jours</td></tr><tr><td>Objectifs hebdo renforcement</td><td>+15 XP par objectif (4)</td></tr><tr><td>Pack hebdomadaire complet</td><td>+50 XP supplémentaires</td></tr></tbody></table></div><p class="hint">*Semaine régulière : au moins 3 journées actives distinctes, dont au moins une course/trail active, sur une semaine calendaire. Comptabilisée une seule fois par semaine.</p><p class="hint">Les six objectifs adaptatifs rapportent jusqu’à 180 XP par semaine, bonus complet inclus. Les 100 XP de régularité restent cumulables. Les badges et défis de collection n’ajoutent pas de XP ; ils récompensent des activités dont les XP sont déjà comptabilisés.</p></article></div><div class="section"><article class="card"><h2>💾 Sauvegarde des données</h2><p class="muted">Les activités sont enregistrées sur cet appareil, puis synchronisées automatiquement avec ton compte Supabase.</p><div class="actions"><button class="btn primary" id="export-json">Exporter une sauvegarde JSON</button><button class="btn" id="export-csv">Exporter le journal CSV</button><button class="btn" id="cloud-legacy" hidden>Exporter l’ancienne copie locale</button><button class="btn" id="cloud-recovery-export">Exporter les conflits et modifications en attente</button></div><div class="field" style="margin-top:16px"><label for="import-file">Restaurer une sauvegarde JSON</label><input id="import-file" type="file" accept=".json,application/json"></div><div class="field" style="margin-top:16px"><label for="merge-file">Fusionner une ancienne sauvegarde JSON (ajouter uniquement les activités absentes)</label><input id="merge-file" type="file" accept=".json,application/json"></div><p class="hint">En cas de différence pour un même identifiant, la version actuelle est conservée. Vérifie les doublons éventuels avant de fusionner.</p><p class="hint">Conseil : exporte régulièrement le fichier JSON, notamment avant de changer de téléphone ou de navigateur. L'import valide les dates (2027) et borne les valeurs numériques aberrantes.</p></article></div><div class="card section"><h2>⚠️ Réinitialisation</h2><p class="muted">Cette action supprime les activités affichées, sur cet appareil et dans le cloud après synchronisation.</p><button class="btn danger" id="reset-all">Supprimer toutes les données</button></div></section>
+<section id="backup" class="tab hidden"><div class="grid two"><article class="card"><h2>✨ Détail des points accumulés</h2><div class="points-total" id="points-total">0 XP</div><div id="points-breakdown"></div><details class="reward-detail"><summary>Voir le détail des 116 trophées par rareté</summary><div id="rarity-breakdown"></div></details><p class="hint" id="points-weeks"></p><p class="hint">Total arrondi à l’entier inférieur. Les bonus sont recalculés d’après le journal, sans double comptage.</p></article><article class="card"><h2>⚙️ Règles de calcul XP</h2><div class="tablewrap"><table><tbody><tr><td>Course</td><td>15 XP/km</td></tr><tr><td>Trail</td><td>17 XP/km + 1 XP/8 m D+</td></tr><tr><td>Course et trail</td><td>Dès 15 km +50, semi (21,0975 km) +100, marathon (42,195 km) +250 XP. Meilleur bonus uniquement.</td></tr><tr><td>Vélo</td><td>3 XP/km + 1 XP/15 m D+. Dès 75 km +50 ou dès 100 km +100 XP.</td></tr><tr><td>Natation</td><td>100 XP/km</td></tr><tr><td>Marche / randonnée</td><td>5 XP/km + 1 XP/10 m D+</td></tr><tr><td>CrossFit</td><td>2,5 XP/min</td></tr><tr><td>Raquette</td><td>XP/min · squash 2, badminton et tennis 1,5, padel 1,2, pickleball et autre 1, tennis de table 0,8. Tournoi +25 XP.</td></tr><tr><td>Golf</td><td>Practice 25 XP. 9 ou 18 trous à pied 65 ou 130 XP, en voiturette 40 ou 80 XP.</td></tr><tr><td>Renforcement</td><td>0,5 XP/squat, 1 XP/pompe et 4 XP/min de gainage</td></tr><tr><td>Anciennes données</td><td>100 XP si durée de raquette ou CrossFit absente, parcours sans mode de déplacement ou renforcement sans détail.</td></tr><tr><td>Boss mensuel</td><td>+300 XP / boss</td></tr><tr><td>Semaine régulière*</td><td>+100 XP</td></tr><tr><td>Objectifs hebdo course</td><td>+50 XP distance et +20 XP jours</td></tr><tr><td>Objectifs hebdo renforcement</td><td>+15 XP par objectif (4)</td></tr><tr><td>Pack hebdomadaire complet</td><td>+50 XP supplémentaires</td></tr></tbody></table></div><p class="hint">*Semaine régulière : au moins 3 journées actives distinctes, dont au moins une course/trail active, sur une semaine calendaire. Comptabilisée une seule fois par semaine.</p><p class="hint">Les six objectifs adaptatifs rapportent jusqu’à 180 XP par semaine, bonus complet inclus. Les 100 XP de régularité restent cumulables. Les bonus de collection, d’objectifs et de séries complètes se cumulent avec ces points. Chaque récompense est comptée une seule fois par saison, selon les activités présentes dans le journal.</p></article></div><div class="section"><article class="card"><h2>💾 Sauvegarde des données</h2><p class="muted">Les activités sont enregistrées sur cet appareil, puis synchronisées automatiquement avec ton compte Supabase.</p><div class="actions"><button class="btn primary" id="export-json">Exporter une sauvegarde JSON</button><button class="btn" id="export-csv">Exporter le journal CSV</button><button class="btn" id="cloud-legacy" hidden>Exporter l’ancienne copie locale</button><button class="btn" id="cloud-recovery-export">Exporter les conflits et modifications en attente</button></div><div class="field" style="margin-top:16px"><label for="import-file">Restaurer une sauvegarde JSON</label><input id="import-file" type="file" accept=".json,application/json"></div><div class="field" style="margin-top:16px"><label for="merge-file">Fusionner une ancienne sauvegarde JSON (ajouter uniquement les activités absentes)</label><input id="merge-file" type="file" accept=".json,application/json"></div><p class="hint">En cas de différence pour un même identifiant, la version actuelle est conservée. Vérifie les doublons éventuels avant de fusionner.</p><p class="hint">Conseil : exporte régulièrement le fichier JSON, notamment avant de changer de téléphone ou de navigateur. L'import valide les dates (2027) et borne les valeurs numériques aberrantes.</p></article></div><div class="card section"><h2>⚠️ Réinitialisation</h2><p class="muted">Cette action supprime les activités affichées, sur cet appareil et dans le cloud après synchronisation.</p><button class="btn danger" id="reset-all">Supprimer toutes les données</button></div></section>
 <div class="footer">PROJECT 1000 FANFAN · ATHLETE RPG 2027 · Les données sont synchronisées avec ton compte Supabase. Pense à exporter tes sauvegardes.</div>
 <dialog id="figure-dialog" aria-labelledby="figure-name" aria-describedby="figure-desc"><div class="figure-panel">
 <div class="figure-tools"><button type="button" class="btn" id="figure-back" aria-label="Niveau précédent">←</button><strong id="figure-label"></strong><button type="button" class="btn" id="figure-next" aria-label="Niveau suivant">→</button><button type="button" class="btn" id="figure-close" aria-label="Fermer">✕</button></div>
@@ -343,7 +355,7 @@ function showConflict(info){
   document.getElementById('cloud-conflict').hidden=!info;
   if(!info)return;
   const details=info.conflicts.map(c=>{
-    const format=x=>x?[x.date,x.sport,x.km&&x.km+' km',x.elevation&&x.elevation+' m D+',x.meters&&x.meters+' m nage',x.minutes&&x.minutes+' min',x.racketType,x.golfHoles&&x.golfHoles+' trous',x.squat&&x.squat+' squats',x.push&&x.push+' pompes',x.plank&&x.plank+' s gainage',x.tournament&&'tournoi',x.pb&&'record',x.notes].filter(Boolean).join(' · '):'(supprimée / absente)';
+    const format=x=>x?[x.date,x.sport,x.km&&x.km+' km',x.elevation&&x.elevation+' m D+',x.meters&&x.meters+' m nage',x.minutes&&x.minutes+' min',x.racketType,x.golfHoles&&x.golfHoles+' trous',x.golfMode==='cart'?'voiturette':x.golfMode==='walk'?'à pied':'',x.squat&&x.squat+' squats',x.push&&x.push+' pompes',x.plank&&x.plank+' s gainage',x.tournament&&'tournoi',x.pb&&'record',x.notes].filter(Boolean).join(' · '):'(supprimée / absente)';
     return 'Cloud : '+format(c.current)+'\nCet appareil : '+format(c.after);
   }).join('\n\n');
   document.getElementById('cloud-conflict-details').textContent=details;
@@ -583,13 +595,13 @@ const LEVELS=[
   {name:'Machine à chier olympique',xp:10000,desc:'Une machine de guerre intestinale. Les records tremblent sur son passage.',gear:'🔥'},
   {name:'Seigneur des sanitaires',xp:14000,desc:'Le royaume des vestiaires est à ses pieds.',gear:'🛡️'},
   {name:'Titan de la cuvette',xp:18500,desc:'Les kilomètres s’inclinent devant lui.',gear:'⚡'},
-  {name:'Empereur du transit',xp:24000,desc:'Il règne sur toutes les disciplines.',gear:'👑'},
-  {name:'Légende intestinale',xp:30000,desc:'Une légende dont on parle au ravitaillement.',gear:'🌟'},
-  {name:'Demi-dieu du caca',xp:36000,desc:'Mi-athlète, mi-mythe des toilettes.',gear:'🔱'},
-  {name:'Maître de la performance',xp:42000,desc:'La régularité est devenue son super-pouvoir.',gear:'💎'},
-  {name:'Divinité des sanitaires',xp:48000,desc:'Le trône doré est presque à lui.',gear:'☀️'},
-  {name:'Étron cosmique',xp:54000,desc:'Son aura dépasse la galaxie sportive.',gear:'🪐'},
-  {name:'Dieu vivant de la merde',xp:60000,desc:'Maître suprême du stade et des sanitaires.',gear:'👑'}
+  {name:'Empereur du transit',xp:26000,desc:'Il règne sur toutes les disciplines.',gear:'👑'},
+  {name:'Légende intestinale',xp:33000,desc:'Une légende dont on parle au ravitaillement.',gear:'🌟'},
+  {name:'Demi-dieu du caca',xp:40500,desc:'Mi-athlète, mi-mythe des toilettes.',gear:'🔱'},
+  {name:'Maître de la performance',xp:48000,desc:'La régularité est devenue son super-pouvoir.',gear:'💎'},
+  {name:'Divinité des sanitaires',xp:55000,desc:'Le trône doré est presque à lui.',gear:'☀️'},
+  {name:'Étron cosmique',xp:61500,desc:'Son aura dépasse la galaxie sportive.',gear:'🪐'},
+  {name:'Dieu vivant de la merde',xp:68000,desc:'Maître suprême du stade et des sanitaires.',gear:'👑'}
 ];
 
 let entries=[], calendarMonth=0, previousTrophies={};
@@ -634,6 +646,7 @@ function sanitizeEntry(x){
     minutes: clamp(Number(x.minutes)||0, 0, 2880),
     racketType: String(x.racketType || ''),
     golfHoles: String(x.golfHoles || ''),
+    ...(x.sport==='golf'&&x.golfHoles!=='practice'&&['walk','cart'].includes(x.golfMode)?{golfMode:x.golfMode}:{}),
     squat: clamp(Number(x.squat)||0, 0, 10000),
     push: clamp(Number(x.push)||0, 0, 10000),
     plank: clamp(Number(x.plank)||0, 0, 86400),
@@ -650,21 +663,38 @@ function hasActivity(e){
   if(e.sport==='pause') return false;
   return !!(runDistance(e)||e.km||e.elevation||e.meters||e.minutes||e.squat||e.push||e.plank||e.strength||e.tournament||e.golfHoles);
 }
-function xpEntry(e){
-  let x=0;
-  switch(e.sport){
-    case'run':x=(+e.km||0)*10;if(e.km>=15)x+=50;break;
-    case'trail':x=(+e.km||0)*12+(+e.elevation||0)/10;if(e.km>=15)x+=50;break;
-    case'bike':x=(+e.km||0)*2+(+e.elevation||0)/20;break;
-    case'swim':x=(+e.meters||0)/1000*60;break;
-    case'crossfit':case'racket':case'golf':x=100;break;
-    case'hike':x=(+e.km||0)*5+(+e.elevation||0)/10;break;
-    case'strength':x=100;break;
-  }
-  if(e.sport==='pause') return 0;
-  if(e.sport!=='strength'&&e.strength)x+=100;
-  return x;
+const RACKET_RATES=Object.freeze({'Tennis':1.5,'Padel':1.2,'Badminton':1.5,'Squash':2,'Tennis de table':.8,'Pickleball':1,'Autre':1});
+function directParts(e){
+ const parts=[],add=(name,x)=>{if(x)parts.push([name,x])};
+ const km=+e.km||0,d=+e.elevation||0,min=+e.minutes||0;
+ if(e.sport==='pause')return parts;
+ switch(e.sport){
+ case 'run':case 'trail':
+  add('Distance',km*(e.sport==='trail'?17:15));
+  if(e.sport==='trail')add('Dénivelé',d/8);
+  add(km>=42.195?'Marathon':km>=21.0975?'Semi-marathon':'Sortie longue',km>=42.195?250:km>=21.0975?100:km>=15?50:0);break;
+ case 'bike':add('Distance',km*3);add('Dénivelé',d/15);add('Sortie longue',km>=100?100:km>=75?50:0);break;
+ case 'swim':add('Natation',e.meters/10);break;
+ case 'hike':add('Distance',km*5);add('Dénivelé',d/10);break;
+ case 'crossfit':case 'racket':
+  if(!min)add('Ancienne séance sans durée',100);
+  else {
+   const rate=e.sport==='crossfit'?2.5:Object.prototype.hasOwnProperty.call(RACKET_RATES,e.racketType)?RACKET_RATES[e.racketType]:1;
+   add('Durée × '+fmt(rate,1),min*rate);
+   if(e.sport==='racket'&&e.tournament)add('Tournoi',25);
+  }break;
+ case 'golf':
+  if(e.golfHoles==='practice')add('Practice',25);
+  else if(!e.golfMode||!['9','18'].includes(e.golfHoles))add('Ancien parcours non précisé',100);
+  else add(e.golfMode==='cart'?'Voiturette':'À pied',e.golfHoles==='9'?(e.golfMode==='cart'?40:65):(e.golfMode==='cart'?80:130));break;
+ }
+ if(e.sport==='strength'||e.strength){
+  add('Squats',e.squat*.5);add('Pompes',e.push);add('Gainage',e.plank/15);
+  if(!e.squat&&!e.push&&!e.plank)add('Ancien renforcement non détaillé',100);
+ }
+ return parts;
 }
+function xpEntry(e){return directParts(e).reduce((a,p)=>a+p[1],0)}
 function monthSum(m,pred,field){return entries.filter(e=>+e.date.slice(5,7)===m&&pred(e)).reduce((a,e)=>a+(+e[field]||0),0)}
 function monthly(){
   const totalRun=sumSport('run','km')+sumSport('trail','km');
@@ -680,7 +710,7 @@ function monthly(){
     {m:9,name:'SEPT · IRON BODY',desc:'500 squats cumulés',done:monthSum(9,()=>true,'squat')>=500},
     {m:10,name:'OCT · TRAIL HUNTER',desc:'Terminer un trail de 30 km minimum sur une seule sortie',done:entries.some(e=>+e.date.slice(5,7)===10&&e.sport==='trail'&&e.km>=30)},
     {m:11,name:'NOV · WATER LEGEND',desc:'5 km de natation cumulés',done:monthSum(11,e=>e.sport==='swim','meters')>=5000},
-    {m:12,name:'DÉC · FINAL BOSS',desc:'Atteindre les 1 000 km de course + trail',done:totalRun>=1000}
+    {m:12,name:'DÉC · FINAL BOSS',desc:'Atteindre les 1 000 km de course + trail',done:totalRun+1e-8>=1000}
   ];
 }
 /* ===================== PLAN HEBDOMADAIRE ADAPTATIF V3.2 ===================== */
@@ -846,7 +876,7 @@ function discoveryData(c,list){
  single('Course & trail','🏃','Premiers 5 km','run','km',5,'km','Courir 5 km sur une sortie');
  single('Course & trail','👟','Dix bornes','run','km',10,'km','Courir 10 km sur une sortie');
  single('Course & trail','🔥','Endurance route','run','km',15,'km','Courir 15 km sur une sortie route');
- single('Course & trail','🏅','Semi de légende','run','km',21.1,'km','Terminer une sortie course de 21,1 km');
+ single('Course & trail','🏅','Semi de légende','run','km',21.0975,'km','Terminer une sortie course de 21,0975 km');
  single('Course & trail','🌲','Premier dix nature','trail','km',10,'km','Terminer un trail de 10 km');
  single('Course & trail','⛰️','Explorateur des sentiers','trail','km',20,'km','Terminer un trail de 20 km');
  single('Course & trail','👑','Titan des sentiers','trail','km',30,'km','Terminer un trail de 30 km');
@@ -904,6 +934,23 @@ function discoveryData(c,list){
  return facts;
 }
 
+// V3.4. Derive bonuses solely from the current journal. Never add to a stored balance.
+const REWARDS=Object.freeze({common:25,rare:50,epic:100,legendary:175,mythic:300});
+const YEAR_UNIT=450,YEAR_COMPLETE=2000,BOSS_COMPLETE=1500;
+function annualFrom(milestones){
+ return MILESTONE_DEFS.filter(d=>d.key!=='bikeElevation').map(d=>{
+  const last=milestones.find(t=>t[4].group===d.group&&t[4].target===d.levels[d.levels.length-1]);
+  return {...last[4],done:last[3]};
+ });
+}
+function scoreRewards(c){
+ const counts=Object.fromEntries(Object.keys(REWARDS).map(k=>[k,0]));
+ for(const badge of c.trophies)if(badge[3])counts[badgeRarity(badge)]++;
+ const badges=Object.keys(counts).reduce((a,k)=>a+counts[k]*REWARDS[k],0);
+ const goals=c.annual.filter(g=>g.done).length,bosses=c.monthStatus.filter(m=>m.done).length;
+ const annual=goals*YEAR_UNIT,finalYear=goals===11?YEAR_COMPLETE:0,finalBoss=bosses===12?BOSS_COMPLETE:0;
+ return {counts,badges,goals,bosses,annual,finalYear,finalBoss,total:badges+annual+finalYear+finalBoss};
+}
 function calc(){
   const run=entries.reduce((a,e)=>a+runDistance(e),0),
         trailKm=sumSport('trail','km'),bike=sumSport('bike','km'),swim=sumSport('swim','meters'),
@@ -913,19 +960,28 @@ function calc(){
   const regularWeeks=weeks.filter(w=>w.stats.regular).length,weeklyXp=weeks.reduce((a,w)=>a+w.points,0);
   const monthStatus=monthly();
   const xp=activityXp+regularWeeks*100+weeklyXp+monthStatus.filter(m=>m.done).length*300;
-  return{run,trailKm,bike,swim,elevation,bikeElevation,squat,push,plank,activityXp,weeklyXp,weeks,xp:Math.floor(xp),regularWeeks,monthStatus,activeDays:new Set(entries.filter(hasActivity).map(e=>e.date)).size};
+  const c={run,trailKm,bike,swim,elevation,bikeElevation,squat,push,plank,activityXp,weeklyXp,weeks,baseXp:Math.floor(xp+1e-8),regularWeeks,monthStatus,activeDays:new Set(entries.filter(hasActivity).map(e=>e.date)).size};
+  const milestones=milestoneData(c,entries);
+  c.annual=annualFrom(milestones);
+  c.trophies=trophyData(c,milestones);
+  c.rewards=scoreRewards(c);
+  c.xp=c.baseXp+c.rewards.total;
+  return c;
 }
 function level(xp){let i=0;for(let j=0;j<LEVELS.length;j++)if(xp>=LEVELS[j].xp)i=j;const a=LEVELS[i],n=LEVELS[i+1];return{name:a.name.toUpperCase(),current:a.xp,next:n?[n.name,n.xp]:null,index:i}}
-function trophyData(c){
+function trophyData(c,milestones){
+  if(c.trophies)return c.trophies;
+  milestones=milestones||milestoneData(c,entries);
+  const discoveries=discoveryData(c,entries);
   const originals=[
-    ['🏃','THE RUNNER','Atteindre 1 000 km de course et trail',c.run>=1000],
+    ['🏃','THE RUNNER','Atteindre 1 000 km de course et trail',c.run+1e-8>=1000],
     ['💪','IRON BODY','5 000 squats, 3 000 pompes et 1 500 min de gainage',c.squat>=5000&&c.push>=3000&&c.plank>=90000],
     ['🚴','CENTURY RIDER','Une sortie vélo de 100 km',entries.some(e=>e.sport==='bike'&&e.km>=100)],
     ['⛰️','TRAIL LEGEND','Accumuler 10 000 m de D+ en trail',sumSport('trail','elevation')>=10000],
     ['🎾','RACKET MASTER','Réaliser une séance de sport de raquette',entries.some(e=>e.sport==='racket')],
-    ['👑','THE LEGEND','Valider tous les objectifs annuels',c.run>=1000&&c.bike>=1000&&c.swim>=20000&&entries.filter(e=>e.sport==='crossfit').length>=24&&entries.filter(e=>e.sport==='hike').length>=12&&entries.filter(e=>e.sport==='racket').length>=24&&entries.filter(e=>e.sport==='golf').length>=12&&c.squat>=5000&&c.push>=3000&&c.plank>=90000]
+    ['👑','THE LEGEND','Valider les 11 objectifs annuels, dont 10 000 m D+ en trail',c.annual.every(g=>g.done)]
   ];
-  return [...originals,...milestoneData(c,entries),...discoveryData(c,entries),...secretData(c,entries)];
+  return [...originals,...milestones,...discoveries,...secretData(c,entries,discoveries)];
 }
 
 /* V3.3 — deterministic cosmetic RPG, no new persisted data */
@@ -945,7 +1001,7 @@ function badgeRarity(t){
  }
  return t[1]==='THE LEGEND'?'mythic':t[1]==='RACKET MASTER'?'common':t[1]==='CENTURY RIDER'?'epic':'legendary';
 }
-function secretData(c,list){
+function secretData(c,list,discoveries=discoveryData(c,list)){
  const active=list.filter(e=>e.sport!=='pause'&&hasActivity(e));
  const disciplines=new Set(active.map(e=>['run','trail'].includes(e.sport)?'course':e.sport));
  const months=new Set(active.map(e=>e.date.slice(0,7)));
@@ -954,7 +1010,7 @@ function secretData(c,list){
  ['🧭','Esprit curieux','Pratiquer six familles de disciplines différentes.',disciplines.size>=6,'epic','Sortir de ses habitudes.'],
  ['🛡️','Le retour du héros','Reprendre une activité à une date ultérieure après une pause enregistrée.',list.some(p=>p.sport==='pause'&&active.some(e=>e.date>p.date)),'rare','Une pause ne ferme pas le livre.'],
  ['🌈','Les quatre saisons','Pratiquer une activité dans chacun des quatre trimestres.',new Set(active.map(e=>Math.floor((+e.date.slice(5,7)-1)/3))).size===4,'epic','Un cycle complet.'],
- ['🌟','L’encyclopédie sportive','Décrocher 25 défis d’exploration.',discoveryData(c,list).filter(t=>t[3]).length>=25,'legendary','La curiosité est une force.'],
+ ['🌟','L’encyclopédie sportive','Décrocher 25 défis d’exploration.',discoveries.filter(t=>t[3]).length>=25,'legendary','La curiosité est une force.'],
  ['👑','Gardien des mondes','Valider les douze boss mensuels.',c.monthStatus.every(m=>m.done),'mythic','Les douze mondes attendent leur gardien.']
  ];
  return defs.map(([icon,name,desc,done,rarity,hint])=>[icon,name,desc,done,{kind:'secret',rarity,hint}]);
@@ -1103,23 +1159,22 @@ function renderAvatar(c){
   }
 }
 function renderRanking(){
-  // Aligné exactement sur xpEntry() pour éviter toute divergence
-  const byCat={
-    'run-trail':['🏃','Course + trail',0],
-    bike:['🚴','Vélo',0],
-    swim:['🏊','Natation',0],
-    crossfit:['🏋️','Crossfit',0],
-    hike:['🥾','Marche / rando',0],
-    racket:['🎾','Raquette',0],
-    golf:['⛳','Golf',0],
-    strength:['💪','Renforcement',0]
-  };
-  entries.forEach(e=>{
-    const key=(e.sport==='run'||e.sport==='trail')?'run-trail':e.sport;
-    if(byCat[key]) byCat[key][2]+=xpEntry(e);
-  });
-  const rows=Object.values(byCat), max=Math.max(1,...rows.map(x=>x[2]));
-  $('discipline-ranking').innerHTML=rows.sort((a,b)=>b[2]-a[2]).map((r,i)=>`<div class="rank-row"><b>${i+1}</b><span>${r[0]} ${r[1]}</span><div class="rank-bar"><span style="width:${r[2]/max*100}%"></span></div><strong>${Math.round(r[2]).toLocaleString('fr-FR')} XP</strong></div>`).join('');
+ const rows=new Map();
+ function add(key,label,icon){if(!rows.has(key))rows.set(key,{label,icon,count:0,mins:0,timed:0,xp:0});return rows.get(key)}
+ for(const [s,t] of Object.entries(SPORT))if(!['racket','pause'].includes(s))add(s,t.label,t.icon);
+ for(const e of entries){
+  if(e.sport==='pause')continue;
+  const racket=e.sport==='racket',sub=racket&&Object.prototype.hasOwnProperty.call(RACKET_RATES,e.racketType)?e.racketType:'Autre';
+  const r=racket?add('racket:'+sub,sub==='Autre'?'Raquette · autre':sub,'🎾'):rows.get(e.sport);
+  if(!r)continue;r.count++;r.xp+=xpEntry(e);if(e.minutes){r.timed++;r.mins+=e.minutes}
+ }
+ if(!entries.some(x=>x.sport==='racket'))add('racket','Raquette','🎾');
+ const sorted=[...rows.values()].sort((a,b)=>b.xp-a.xp),total=sorted.reduce((a,r)=>a+r.xp,0);
+ $('discipline-ranking').innerHTML=sorted.map(r=>{
+  const share=total?100*r.xp/total:0;
+  const time=r.timed?Math.floor(r.mins/60)+' h '+String(r.mins%60).padStart(2,'0')+(r.timed<r.count?' (partiel)':''):'durée inconnue';
+  return '<div class="sport-rank"><div class="progress-head"><b>'+r.icon+' '+esc(r.label)+'</b><strong>'+fmt(r.xp,1)+' XP</strong></div><div class="rank-bar"><span style="width:'+share+'%"></span></div><small>'+fmt(share,1)+' % · '+r.count+' séance(s)'+(r.count?' · '+time+' · '+fmt(r.xp/r.count,1)+' XP/séance':'')+'</small></div>';
+ }).join('')+'<p class="hint">Part des XP directs, hors récompenses. Durée cumulée des séances renseignées.</p>';
 }
 function renderRecords(){
   const max=(sport,k)=>Math.max(0,...entries.filter(e=>e.sport===sport).map(e=>+e[k]||0));
@@ -1162,6 +1217,7 @@ function renderWorldMap(c){
   const names=['STARTER','IRON ARMS','ENDURANCE','CYCLIST','AQUAMAN','SUMMER RUN','EXPLORER','CENTURY','IRON BODY','TRAIL HUNTER','WATER LEGEND','FINAL BOSS'];
   $('world-map').innerHTML=c.monthStatus.map((m,i)=>`<div class="world ${m.done?'done':''}"><div class="world-icon">${WORLD_ICONS[i]}</div><b>${String(i+1).padStart(2,'0')} · ${names[i]}</b><small>${m.desc}</small><span class="tag ${m.done?'done':'lock'}">${m.done?'✓ Monde conquis':'Boss à vaincre'}</span></div>`).join('');
 }
+let announceReward=false;
 function animateNewTrophies(trophies){
   const now={},fresh=[];
   trophies.forEach(t=>{
@@ -1172,8 +1228,10 @@ function animateNewTrophies(trophies){
     }
   });
   previousTrophies=now;
-  if(fresh.length===1)toast('🏆 Trophée débloqué : '+fresh[0]+' !',true);
-  else if(fresh.length>1)toast('🏆 '+fresh.length+' nouveaux trophées à découvrir !',true);
+  if(!announceReward)return;
+  const gained=trophies.filter(t=>fresh.includes(t[1])).reduce((sum,t)=>sum+REWARDS[badgeRarity(t)],0);
+  if(fresh.length===1)toast('🏆 Trophée débloqué : '+fresh[0]+' · +'+gained+' XP',true);
+  else if(fresh.length>1)toast('🏆 '+fresh.length+' trophées · +'+fmt(gained,0)+' XP',true);
 }
 function renderHistory(){
   const q=($('filter-search')?.value||'').trim().toLowerCase();
@@ -1198,25 +1256,27 @@ function renderHistory(){
   $('log-list').innerHTML=logs.length?logs.map(e=>{
     const sport=SPORT[e.sport]||{icon:'🏅',label:e.sport};
     let details=[sport.icon+' '+sport.label];
-    if(e.km)details.push(fmt(e.km,2)+' km');
+    if(e.km)details.push(fmt(e.km,4)+' km');
     if(e.elevation)details.push('D+ '+fmt(e.elevation,0)+' m');
     if(e.meters)details.push(fmt(e.meters,0)+' m nagés');
     if(e.minutes)details.push(fmt(e.minutes,0)+' min');
     if(e.racketType)details.push(e.racketType);
     if(e.golfHoles)details.push(e.golfHoles==='practice'?'Practice':e.golfHoles+' trous');
-    if(e.squat||e.push||e.plank)details.push(`${e.squat||0} squats · ${e.push||0} pompes · ${fmt((e.plank||0)/60,0)} min gainage`);
+    if(e.golfMode)details.push(e.golfMode==='walk'?'À pied':'Voiturette');
+    if(directParts(e).some(([label])=>label.startsWith('Ancien')))details.push('Forfait historique');
+    if(e.squat||e.push||e.plank)details.push(`${e.squat||0} squats · ${e.push||0} pompes · ${fmt((e.plank||0)/60,2)} min gainage`);
     const xp=xpEntry(e);
-    return`<div class="logitem"><div><b>${new Date(e.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'long',year:'numeric'})}</b><small>${esc(details.join(' · '))}${e.notes?' · '+esc(e.notes):''}</small><small class="muted">${Math.round(xp)} XP directs${e.strength?' · renfo complet':''}${e.tournament?' · tournoi':''}</small></div><div class="actions" style="margin:0"><button class="btn" data-edit="${esc(e.id)}">Modifier</button><button class="btn danger" data-delete="${esc(e.id)}">Supprimer</button></div></div>`;
+    return`<div class="logitem"><div><b>${new Date(e.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'long',year:'numeric'})}</b><small>${esc(details.join(' · '))}${e.notes?' · '+esc(e.notes):''}</small><small class="muted">${fmt(xp,2)} XP directs${e.strength?' · renfo complet':''}${e.tournament?' · tournoi':''}</small></div><div class="actions" style="margin:0"><button class="btn" data-edit="${esc(e.id)}">Modifier</button><button class="btn danger" data-delete="${esc(e.id)}">Supprimer</button></div></div>`;
   }).join(''):'<div class="empty">Aucune activité ne correspond à tes filtres.</div>';
 }
 
 /* ===================== RENDU COLLECTIONS & TRAJECTOIRE ===================== */
 function badgeCard(t){
  const rarity=badgeRarity(t);
- if(t[4]?.kind==='secret'&&!t[3])return '<article class="trophy locked rarity-'+rarity+'"><span class="medal">🔒</span><b>Trophée mystère</b><small class="muted">'+esc(t[4].hint)+'</small><span class="rarity-label">'+RARITIES[rarity]+'</span></article>';
+ if(t[4]?.kind==='secret'&&!t[3])return '<article class="trophy locked rarity-'+rarity+'"><span class="medal">🔒</span><b>Trophée mystère</b><small class="muted">'+esc(t[4].hint)+'</small><span class="rarity-label">'+RARITIES[rarity]+' · +'+REWARDS[rarity]+' XP</span></article>';
  const meta=t[4],withProgress=meta&&meta.target!==null&&meta.target!==undefined&&meta.target>0;
  const ratio=withProgress?Math.min(100,Math.max(0,meta.value/meta.target*100)):0;
- return '<article class="trophy rarity-'+rarity+' '+(t[3]?'earned':'locked')+'" data-trophy="'+esc(t[1])+'"><div class="trophy-top"><span class="medal">'+esc(t[0])+'</span><span class="tag '+(t[3]?'done':'lock')+'">'+(t[3]?'✓ Obtenu':'À obtenir')+'</span></div><b>'+esc(t[1])+'</b><span class="rarity-label">'+RARITIES[rarity]+'</span><small class="muted">'+esc(t[2])+'</small>'+(withProgress?'<div class="trophy-progress"><span>'+goalUnit(meta.value,meta.unit)+'</span><strong>'+goalUnit(meta.target,meta.unit)+'</strong></div><div class="bar"><span style="width:'+ratio+'%"></span></div>':'')+'</article>';
+ return '<article class="trophy rarity-'+rarity+' '+(t[3]?'earned':'locked')+'" data-trophy="'+esc(t[1])+'"><div class="trophy-top"><span class="medal">'+esc(t[0])+'</span><span class="tag '+(t[3]?'done':'lock')+'">'+(t[3]?'✓ Obtenu':'À obtenir')+'</span></div><b>'+esc(t[1])+'</b><span class="rarity-label">'+RARITIES[rarity]+' · +'+REWARDS[rarity]+' XP</span><small class="muted">'+esc(t[2])+'</small>'+(withProgress?'<div class="trophy-progress"><span>'+goalUnit(meta.value,meta.unit)+'</span><strong>'+goalUnit(meta.target,meta.unit)+'</strong></div><div class="bar"><span style="width:'+ratio+'%"></span></div>':'')+'</article>';
 }
 function renderBadgeCollections(trophies){
  const original=trophies.filter(t=>!t[4]), milestones=trophies.filter(t=>t[4]?.kind==='milestone'), discovery=trophies.filter(t=>t[4]?.kind==='discovery');
@@ -1260,10 +1320,24 @@ function renderPaceAndWeek(c){
  renderWeekly(c);
 }
 function renderPointsDetails(c){
+ const r=c.rewards;
  $('points-total').textContent=fmt(c.xp,0)+' XP';
+ $('reward-sum').textContent='+'+fmt(r.total,0)+' XP';
+ const count=c.trophies.filter(t=>t[3]).length;
+ $('reward-grid').innerHTML=[
+  ['Collection',count+' / 116',fmt(r.badges,0)+' XP gagnés'],
+  ['Objectifs annuels',r.goals+' / 11','+'+YEAR_UNIT+' XP chacun'],
+  ['Saison complète',r.goals===11?'Validée':'11 objectifs','+'+fmt(YEAR_COMPLETE,0)+' XP'],
+  ['Tous les boss',r.bosses+' / 12','+'+fmt(BOSS_COMPLETE,0)+' XP']
+ ].map(([label,v,h])=>'<div><small>'+label+'</small><b>'+v+'</b><small>'+h+'</small></div>').join('');
+ $('rarity-breakdown').innerHTML=Object.keys(REWARDS).map(k=>'<div class="mission"><span class="rarity-'+k+'"><span class="rarity-label">'+RARITIES[k]+'</span> · '+r.counts[k]+' × '+REWARDS[k]+'</span><b>'+fmt(r.counts[k]*REWARDS[k],0)+' XP</b></div>').join('');
  $('points-breakdown').innerHTML=[
  ['XP des activités',fmt(c.activityXp,2)+' XP'],['Régularité (ancienne règle)',fmt(c.regularWeeks*100,0)+' XP'],
- ['Objectifs hebdo adaptatifs',fmt(c.weeklyXp,0)+' XP'],['Boss mensuels',fmt(c.monthStatus.filter(x=>x.done).length*300,0)+' XP']
+ ['Objectifs hebdo adaptatifs',fmt(c.weeklyXp,0)+' XP'],['Boss mensuels',fmt(r.bosses*300,0)+' XP'],
+ ['Collection · '+count+' / 116',fmt(r.badges,0)+' XP'],
+ ['Objectifs annuels · '+r.goals+' × '+YEAR_UNIT,fmt(r.annual,0)+' XP'],
+ ['Saison complète · 11 objectifs',fmt(r.finalYear,0)+' XP'],
+ ['Série des 12 boss',fmt(r.finalBoss,0)+' XP']
  ].map(([label,value])=>'<div class="mission"><span>'+label+'</span><b>'+value+'</b></div>').join('');
  $('points-weeks').textContent=c.weeks.filter(w=>w.full).length+' semaine(s) complète(s) · '+c.regularWeeks+' semaine(s) régulière(s)';
 }
@@ -1302,7 +1376,7 @@ function render(){
   $('xp-total').textContent=c.xp.toLocaleString('fr-FR')+' XP';
   $('xp-next').textContent=l.next?(l.next[1]-c.xp).toLocaleString('fr-FR')+' XP pour '+l.next[0]:'Niveau maximum atteint';
   $('b-xp').style.width=(l.next?Math.min(100,(c.xp-l.current)/(l.next[1]-l.current)*100):100)+'%';
-  $('xp-note').textContent=`${fmt(c.weeklyXp,0)} XP bonus hebdo · ${c.regularWeeks} semaine(s) régulière(s) · ${c.monthStatus.filter(x=>x.done).length}/12 boss vaincus`;
+  $('xp-note').textContent=`${fmt(c.rewards.total,0)} XP de récompenses · ${fmt(c.weeklyXp,0)} XP bonus hebdo · ${c.regularWeeks} semaine(s) régulière(s) · ${c.monthStatus.filter(x=>x.done).length}/12 boss vaincus`;
 
   $('summary-list').innerHTML=`<div class="mission"><span>⛰️ D+ trail</span><b>${fmt(sumSport('trail','elevation'),0)} m</b></div><div class="mission"><span>🚵 D+ vélo</span><b>${fmt(c.bikeElevation,0)} m</b></div><div class="mission"><span>💪 Squats</span><b>${fmt(c.squat,0)}</b></div><div class="mission"><span>🔥 Pompes</span><b>${fmt(c.push,0)}</b></div><div class="mission"><span>🧘 Gainage</span><b>${fmt(c.plank/60,0)} min</b></div><div class="mission"><span>👑 Boss mensuels</span><b>${c.monthStatus.filter(x=>x.done).length}/12</b></div>`;
 
@@ -1317,12 +1391,13 @@ function render(){
   renderBadgeCollections(trophies);
   animateNewTrophies(trophies);
 
-  $('annual-quests').innerHTML=progress('Course + trail',c.run,1000,'km')+progress('Vélo',c.bike,1000,'km')+progress('Natation',c.swim,20000,'m')+progress('D+ trail',sumSport('trail','elevation'),10000,'m')+progress('Crossfit',entries.filter(e=>e.sport==='crossfit').length,24,'séances')+progress('Marche / randonnée',entries.filter(e=>e.sport==='hike').length,12,'sorties')+progress('Sport de raquette',entries.filter(e=>e.sport==='racket').length,24,'séances')+progress('Golf',entries.filter(e=>e.sport==='golf').length,12,'séances')+progress('Squats',c.squat,5000,'rép.')+progress('Pompes',c.push,3000,'rép.')+progress('Gainage',c.plank/60,1500,'min');
+  $('annual-quests').innerHTML=c.annual.map(g=>'<div>'+progress(esc(g.group),g.value,g.target,g.unit)+'<small class="reward-goal">'+(g.done?'✓ +'+YEAR_UNIT+' XP obtenus':'+'+YEAR_UNIT+' XP à la validation')+'</small></div>').join('');
   $('monthly-quests').innerHTML=c.monthStatus.map(m=>`<div class="mission"><div><b>${m.name}</b><small>${m.desc}</small></div><span class="tag ${m.done?'done':'lock'}">${m.done?'Vaincu':'À faire'}</span></div>`).join('');
 
   renderPaceAndWeek(c);
   renderPointsDetails(c);
   renderMonthReport();
+  if($('sport').value) schedulePreview();
   renderHistory();
 }
 
@@ -1331,21 +1406,25 @@ function renderSportFields(sport,data={}){
   const f=$('sport-fields'), extra=$('sport-extra-options');
   let html='';
   const field=(id,label,placeholder,step='1')=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="${step==='1'?'numeric':'decimal'}" min="0" step="${step}" placeholder="${placeholder}" value="${esc(data[id]??'')}"></div>`;
-  if(['run','trail','bike','hike'].includes(sport)) html+=field('km',sport==='bike'?'Distance vélo (km)':sport==='hike'?'Distance marche / rando (km)':'Distance parcourue (km)','ex. 8.5','0.01');
+  if(['run','trail','bike','hike'].includes(sport)) html+=field('km',sport==='bike'?'Distance vélo (km)':sport==='hike'?'Distance marche / rando (km)':'Distance parcourue (km)','ex. 8,5','0.0001');
   if(['trail','hike','bike'].includes(sport)) html+=field('elevation','Dénivelé positif D+ (m)','ex. 450');
-  if(sport==='swim') html+=field('meters','Distance natation (mètres)','ex. 1 500','25');
-  if(['run','trail','bike','swim','crossfit','hike','racket','golf'].includes(sport)) html+=field('minutes','Durée (minutes, facultatif)','ex. 60');
+  if(sport==='swim') html+=field('meters','Distance natation (mètres)','ex. 1 500','1');
+  const timed=['crossfit','racket'].includes(sport);
+  if(sport!=='pause')html+=field('minutes',timed?'Durée en minutes *':'Durée (minutes, facultatif)','ex. 60');
   if(sport==='strength'){
     html+=field('squat','Squats (répétitions)','ex. 50');
     html+=field('push','Pompes (répétitions)','ex. 30');
-    html+=field('plank','Gainage (minutes)','ex. 3','0.1');
+    html+=field('plank','Gainage (minutes)','ex. 3','any');
   }
   if(sport==='racket') html+=`<div class="field"><label for="racketType">Discipline de raquette</label><select id="racketType"><option>Tennis</option><option>Padel</option><option>Badminton</option><option>Squash</option><option>Tennis de table</option><option>Pickleball</option><option>Autre</option></select></div>`;
   if(sport==='golf') html+=`<div class="field"><label for="golfHoles">Format</label><select id="golfHoles"><option value="9">9 trous</option><option value="18" selected>18 trous</option><option value="practice">Practice</option></select></div>`;
+  if(sport==='golf')html+='<div id="golf-transport" class="field"><label for="golfMode">Déplacement *</label><select id="golfMode"><option value="">Choisir…</option><option value="walk">À pied</option><option value="cart">Voiturette</option></select></div>';
   f.innerHTML=html||'<p class="hint">Aucun champ supplémentaire pour cette activité.</p>';
 
   // Restauration sécurisée des valeurs spéciales
-  if(data.plank && $('plank')) $('plank').value=Number((data.plank/60).toFixed(2));
+  if(data.plank && $('plank')) $('plank').value=data.plank/60;
+  if($('minutes')&&timed){$('minutes').required=true;$('minutes').min=1;}
+  if($('golfMode'))$('golfMode').value=data.golfMode||'';
   if(data.racketType && $('racketType')) $('racketType').value=data.racketType;
   if(data.golfHoles && $('golfHoles')) $('golfHoles').value=data.golfHoles;
 
@@ -1356,6 +1435,7 @@ function renderSportFields(sport,data={}){
   } else {
     extra.innerHTML=sport==='racket'?`<label class="check"><input type="checkbox" id="opt-tournament" ${data.tournament?'checked':''}> <span>🥇 Tournoi</span></label>`:'';
   }
+  preview();
 }
 
 $('sport').addEventListener('change',()=>renderSportFields($('sport').value));
@@ -1369,29 +1449,75 @@ function resetForm(){
   $('form-title').textContent='＋ Enregistrer une activité';
   $('save-btn').textContent='Enregistrer l’activité';
 }
+function readDraft(){
+ const sport=$('sport').value,prior=editingOriginal?.sport===sport?editingOriginal:null;
+ const legacyStrength=prior?.strength&&sport!=='strength';
+ return sanitizeEntry({id:$('edit-id').value||'__draft__',date:$('date').value,sport,
+  km:num('km'),elevation:num('elevation'),meters:num('meters'),minutes:num('minutes'),
+  racketType:$('racketType')?.value||'',golfHoles:$('golfHoles')?.value||'',golfMode:$('golfMode')?.value||'',
+  squat:legacyStrength?prior.squat:num('squat'),push:legacyStrength?prior.push:num('push'),plank:legacyStrength?prior.plank:num('plank')*60,
+  strength:sport==='strength'||!!legacyStrength,pb:prior?.pb||false,
+  tournament:!!$('opt-tournament')?.checked,notes:editingOriginal?.notes||''});
+}
+function draftError(e){
+ if(parsedSeasonDate(e.date)===null)return 'Choisis une date en 2027.';
+ if(['run','trail','bike','hike'].includes(e.sport)&&!e.km)return 'Indique une distance en kilomètres.';
+ if(e.sport==='swim'&&!e.meters)return 'Indique la distance nagée.';
+ if(['racket','crossfit'].includes(e.sport)&&!e.minutes)return 'Indique la durée en minutes.';
+ if(e.sport==='strength'&&!e.squat&&!e.push&&!e.plank)return 'Indique au moins un exercice.';
+ if(e.sport==='golf'&&e.golfHoles!=='practice'&&!e.golfMode)return 'Précise le déplacement sur le parcours.';
+ for(const [id,max] of Object.entries({minutes:2880,km:1000,meters:100000,elevation:20000,squat:10000,push:10000,plank:1440})){
+  const el=$(id);if(el&&(Number(el.value)>max||Number(el.value)<0||el.validity?.valid===false))return 'Vérifie la valeur du champ '+(el.labels?.[0]?.textContent||id)+'.';
+ }
+ return '';
+}
+function cautions(e){
+ const warnings=[];
+ if(entries.some(a=>a.id!==e.id&&a.date===e.date&&a.sport===e.sport&&['km','meters','elevation','minutes','squat','push','plank','racketType','golfHoles','golfMode'].every(k=>a[k]===e[k])))warnings.push('Une séance similaire existe déjà à cette date.');
+ const speed=e.minutes?e.km*60/e.minutes:0;
+ if(e.minutes>720||e.km>(e.sport==='bike'?300:100)||e.elevation>6000||e.meters>15000||e.squat>1000||e.push>600||e.plank>3600||speed>(e.sport==='bike'?70:e.sport==='hike'?12:30)||(e.minutes&&e.meters/e.minutes>120))warnings.push('Valeur inhabituelle. Vérifie les unités, la distance et la durée.');
+ return warnings;
+}
+function projectedChanges(item){
+ const original=entries,prior=original.find(x=>x.id===item.id),before=calc();
+ try{
+  entries=prior?original.map(x=>x.id===item.id?item:x):original.concat(item);
+  const after=calc();
+  const lines=directParts(item);
+  if(prior)lines.push(['Ancienne séance',-xpEntry(prior)]);
+  lines.push(['Objectifs hebdo',after.weeklyXp-before.weeklyXp],['Régularité',100*(after.regularWeeks-before.regularWeeks)],['Boss mensuels',300*(after.rewards.bosses-before.rewards.bosses)],['Trophées',after.rewards.badges-before.rewards.badges],['Objectifs et séries',after.rewards.total-before.rewards.total-after.rewards.badges+before.rewards.badges]);
+  return {lines:lines.filter(a=>Math.abs(a[1])>1e-8),delta:after.xp-before.xp};
+ }finally{entries=original}
+}
+function preview(){
+ if($('golfMode')){$('golf-transport').hidden=$('golfHoles').value==='practice';$('golfMode').required=!$('golf-transport').hidden;}
+ const item=readDraft(),error=draftError(item),box=$('xp-preview');
+ if(error){box.innerHTML='<small>'+esc(error)+'</small>';return;}
+ const {lines,delta}=projectedChanges(item);
+ const signed=(n,d)=>(n>0?'+':'')+fmt(n,d)+' XP';
+ box.innerHTML='<div class="collection-heading"><b>'+(editingOriginal?'Variation après modification':'Gain estimé')+'</b><strong>'+signed(delta,0)+'</strong></div>'+lines.map(([k,v])=>'<div class="preview-row"><span>'+esc(k)+'</span><b>'+signed(v,2)+'</b></div>').join('')+'<small>Le total de saison est arrondi à l’entier inférieur.</small>'+cautions(item).map(x=>'<p class="warn">'+esc(x)+'</p>').join('');
+}
+let previewTimeout;
+function schedulePreview(){clearTimeout(previewTimeout);previewTimeout=setTimeout(preview,140)}
+$('activity-form').addEventListener('input',schedulePreview);
+$('activity-form').addEventListener('change',preview);
 $('activity-form').addEventListener('submit',e=>{
   e.preventDefault();
-  const date=$('date').value, sport=$('sport').value;
-  if(!date||!date.startsWith('2027')){toast('Choisis une date en 2027.');return}
-  const item=sanitizeEntry({
-    id:$('edit-id').value||uid(),
-    date, sport,
-    km:num('km'), elevation:num('elevation'), meters:num('meters'), minutes:num('minutes'),
-    racketType:$('racketType')?.value||'', golfHoles:$('golfHoles')?.value||'',
-    squat:num('squat'), push:num('push'), plank:num('plank')*60,
-    strength:sport==='strength',
-    pb:false,
-    tournament:!!$('opt-tournament')?.checked,
-    notes:editingOriginal?.notes||''
-  });
-  if(!editingOriginal&&item.sport==='strength'&&!item.squat&&!item.push&&!item.plank){toast('Indique au moins un exercice de renforcement.');return}
-  if(item.sport!=='pause'&&!hasActivity(item)&&!item.notes){toast('Renseigne au moins une donnée d’activité.');return}
+  const item=readDraft(),error=draftError(item);
+  if(error){toast(error);return}
+  if(!editingOriginal)item.id=uid();
+  const warnings=cautions(item);
+  if(warnings.length&&!confirm(warnings.join('\n')+'\nEnregistrer quand même ?'))return;
   if(editingOriginal&&sameEntry(item,editingOriginal)){resetForm();showTab('dashboard');window.scrollTo({top:0,behavior:'auto'});return;}
-  const oldRank=level(calc().xp).index;
+  const beforeEdit=calc(),oldRank=level(beforeEdit.xp).index;
   const i=entries.findIndex(x=>x.id===item.id);
   if(i>=0) entries[i]=item; else entries.push(item);
-  if(!save(editingOriginal))return; resetForm(); showTab('dashboard');window.scrollTo({top:0,behavior:'auto'});
-  const newRank=level(calc().xp).index;
+  announceReward=true;
+  try{if(!save(editingOriginal))return;}finally{announceReward=false;}
+  resetForm(); showTab('dashboard');window.scrollTo({top:0,behavior:'auto'});
+  const afterEdit=calc(),newRank=level(afterEdit.xp).index;
+  const seasonGain=afterEdit.rewards.total-beforeEdit.rewards.total-afterEdit.rewards.badges+beforeEdit.rewards.badges;
+  if(seasonGain>0)toast('Bonus de saison · +'+fmt(seasonGain,0)+' XP',true);
   if(newRank>oldRank){
     const hero=$('profile-avatar');
     hero.classList.remove('promoted');void hero.offsetWidth;hero.classList.add('promoted');
@@ -1429,6 +1555,7 @@ function showTab(id){
     x.classList.toggle('active',active);
     x.setAttribute('aria-selected',active?'true':'false');
   });
+  if(id==='entry')preview();
   if(['dashboard','quests','history','levels'].includes(id)) render();
 }
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:0,behavior:'auto'});}));
@@ -1460,7 +1587,7 @@ function download(name,data,type){
 }
 $('export-json').addEventListener('click',()=>download('project1000-sauvegarde-2027.json',JSON.stringify({version:3,exportedAt:new Date().toISOString(),entries},null,2),'application/json'));
 $('export-csv').addEventListener('click',()=>{
-  const cols=['date','sport','km','elevation','meters','minutes','racketType','golfHoles','squat','push','plank','strength','tournament','pb','notes'];
+  const cols=['date','sport','km','elevation','meters','minutes','racketType','golfHoles','golfMode','squat','push','plank','strength','tournament','pb','notes'];
   const csv=[cols.join(';'),...entries.map(e=>cols.map(k=>String(e[k]??'').replace(/"/g,'""')).map(v=>'"'+v+'"').join(';'))].join('\r\n');
   download('project1000-journal-2027.csv','\ufeff'+csv,'text/csv;charset=utf-8');
 });
